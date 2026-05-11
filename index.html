@@ -1,198 +1,867 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>2XSix</title>
-  <meta name="description" content="2XSix Official" />
-  <meta property="og:title" content="2XSix Official Homepage" />
-  <meta property="og:description" content="B2B Office Furniture | HAT | Monitor Arm | Screen" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="2XSix" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Website</title>
+
   <style>
-    :root{
-      --brand:#ff8c2a;             /* Brand Color */
-      --ink:#4a4a4a;               /* Body Font Color */
-      --ink-weak:#666;
-      --bg:#ffffff;                /* Background */
-      --card:#f7f7f8;              /* Background for card */
-      --radius:20px;
-      --shadow:0 10px 25px rgba(0,0,0,.07);
-      --maxw:1100px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; color: #222; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; user-select: none; pointer-events: none; }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 68px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      z-index: 1000;
     }
-    html,body{height:100%;}
-    body{
-      margin:0; font-family:"Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      color:var(--ink); background:var(--bg); letter-spacing:.2px;
+
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    /* Layout helpers */
-    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px;}
-    header{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:saturate(140%) blur(6px); border-bottom:1px solid #eee;}
-    .nav{display:flex; align-items:center; justify-content:space-between; gap:20px; height:72px;}
-    .brand{display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit;}
-    .brand img{height:36px; width:auto; display:block;}
-    .brand span{font-weight:800; font-size:22px; letter-spacing:.2px;}
-    .cta{display:flex; gap:10px; align-items:center;}
-    .btn{appearance:none; border:none; padding:12px 16px; border-radius:14px; font-weight:600; cursor:pointer; transition:.2s;}
-    .btn.primary{background:var(--brand); color:white; box-shadow:var(--shadow);} 
-    .btn.primary:hover{transform:translateY(-1px);} 
-    .btn.ghost{background:#fff; color:var(--ink); border:1px solid #e7e7e7;} 
 
-    /* Hero */
-    .hero{padding:72px 0 56px;}
-    .hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center;}
-    .hero h1{font-size:44px; line-height:1.15; margin:0 0 14px; letter-spacing:.2px;}
-    .accent{color:var(--brand)}
-    .hero p{color:var(--ink-weak); font-size:18px; margin:0 0 22px;}
-    .hero .card{background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}  
-    .kv{display:flex; align-items:center; justify-content:center; padding:28px;}
-    .kv img{max-width:100%; height:auto;}
+    .logo img { height: 32px; width: auto; }
 
-    /* Info blocks (Additional) */
-    .blocks{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:18px 0 8px;}
-    .block{background:var(--card); border-radius:var(--radius); padding:20px 18px; box-shadow:var(--shadow);} 
-    .block h3{margin:0 0 8px; font-size:18px;}
-    .block p{margin:0; color:var(--ink-weak);}
-
-    /* Contact section */
-    .contact{padding:56px 0 80px;}
-    .contact .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:24px;}
-    .contact .panel{background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
-    .list{list-style:none; padding:0; margin:0;}
-    .list li{display:flex; gap:12px; padding:10px 0; border-bottom:1px dashed #e5e5e7;}
-    .list li:last-child{border-bottom:none}
-    .label{min-width:72px; color:#888;}
-
-    footer{border-top:1px solid #eee; padding:26px 0; color:#888; font-size:14px;}
-
-    /* Responsive */
-    @media (max-width: 920px){
-      .hero .wrap, .contact .grid{grid-template-columns:1fr;}
-      .blocks{grid-template-columns:1fr;}
-      .hero{padding:52px 0 22px;}
-      .hero h1{font-size:34px;}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 15px;
+      font-weight: 600;
     }
+
+    .lang-btn {
+      border: 1px solid #222;
+      background: #fff;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .contact-btn {
+      background: #111;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+
+    section { padding: 90px 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .hero {
+      padding-top: 150px;
+      background: #f7f7f7;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 42px; margin-bottom: 18px; }
+    .hero p { font-size: 18px; color: #555; }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      border: 1px solid #eee;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .product-card h3 {
+      padding: 18px 18px 6px;
+      font-size: 19px;
+    }
+
+    .product-desc {
+      padding: 0 18px 20px;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.55;
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #f4f4f4;
+      cursor: grab;
+      padding: 0 18px;
+    }
+
+    .slider.dragging {
+      cursor: grabbing;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+.slide img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+/* 프로젝트 레퍼런스 이미지 - 데스크탑 크게 표시 */
+#references .slide img {
+  width: 100%;
+  height: clamp(420px, 58vh, 720px);
+  object-fit: contain;
+  background: #f4f4f4;
+}
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: rgba(0,0,0,0.42);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 5;
+    }
+
+    .slider:hover .slide-btn,
+    .slider:hover .dots {
+      opacity: 1;
+    }
+
+    .prev { left: 24px; }
+    .next { right: 24px; }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 5;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+
+    .year-block { margin-bottom: 32px; }
+
+    .year-title {
+      font-size: 26px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #111;
+      padding-bottom: 8px;
+    }
+
+    .project-item {
+      border: 1px solid #ddd;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .project-title {
+      padding: 16px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      background: #fafafa;
+    }
+
+    .project-images {
+      display: none;
+      padding: 16px;
+    }
+
+    .project-images.active { display: block; }
+
+    form {
+      max-width: 700px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+	.form-field {
+	  display: grid;
+	  gap: 6px;
+	}
+
+	.form-field label {
+	  font-size: 14px;
+	  font-weight: 700;
+	  color: #222;
+	}
+
+	select {
+	  width: 100%;
+	  padding: 14px;
+	  border: 1px solid #ccc;
+	  border-radius: 8px;
+	  font-size: 15px;
+	  background: #fff;
+	}
+
+	.form-status {
+	  margin-top: 6px;
+	  font-size: 14px;
+	  text-align: center;
+	  color: #333;
+	}
+
+	.form-status.success {
+	  color: #0a7a2f;
+	}
+
+	.form-status.error {
+	  color: #c62828;
+	}
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    button[type="submit"] {
+      background: #111;
+      color: #fff;
+      border: 0;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 35px 20px;
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+  nav { gap: 12px; font-size: 13px; }
+  nav a:not(.contact-btn) { display: none; }
+  .hero h1 { font-size: 30px; }
+  .hero p { font-size: 16px; }
+  .slider { padding: 0 14px; }
+
+  #references .slide img {
+    height: 220px;
+    object-fit: cover;
+  }
+}
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#top" aria-label="Two by Six Inc.">
-        <span class="accent">2XSix Inc.</span>
-      </a>
-      <div class="cta">
-        <!-- CTA BTN-->
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <img src="OGOL.png" alt="Company Logo" />
+    </a>
+
+    <nav>
+      <a href="#about" data-ko="회사소개" data-en="About">회사소개</a>
+      <a href="#products" data-ko="제품" data-en="Products">제품</a>
+      <a href="#references" data-ko="프로젝트" data-en="Projects">프로젝트</a>
+      <button class="lang-btn" onclick="toggleLanguage()">EN</button>
+      <a href="#contact" class="contact-btn" data-ko="문의하기" data-en="Contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1 data-ko="공간을 완성하는 오피스 솔루션" data-en="Office Solutions That Complete Your Space">
+      공간을 완성하는 오피스 솔루션
+    </h1>
+    <p data-ko="모니터암, 높이조절 데스크 프레임, 제작가구, 수납제품, 사무용 의자까지 고객의 업무환경에 맞는 제품을 제안합니다."
+       data-en="We provide monitor arms, height-adjustable desk frames, custom furniture, storage products, and office chairs tailored to your workspace.">
+      모니터암, 높이조절 데스크 프레임, 제작가구, 수납제품, 사무용 의자까지 고객의 업무환경에 맞는 제품을 제안합니다.
+    </p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 data-ko="회사소개" data-en="About Us">회사소개</h2>
+    <p data-ko="당사는 사무공간과 상업공간에 필요한 가구 및 오피스 솔루션을 공급하며, 고객사의 프로젝트 목적에 맞는 제품 구성과 OEM/ODM 지원을 제공합니다."
+       data-en="We supply furniture and office solutions for commercial and workplace environments, supporting product selection, project planning, and OEM/ODM requirements.">
+      당사는 사무공간과 상업공간에 필요한 가구 및 오피스 솔루션을 공급하며, 고객사의 프로젝트 목적에 맞는 제품 구성과 OEM/ODM 지원을 제공합니다.
+    </p>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <h2 data-ko="제품" data-en="Products">제품</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="images\product\rx-6s.jpg" alt=""></div>
+			<div class="slide"><img src="images\product\rx-7ds.jpg" alt=""></div>
+            <div class="slide"><img src="images\product\rx-8s.jpg" alt=""></div>
+			<div class="slide"><img src="images\product\rx-8d.jpg" alt=""></div>
+
+			<div class="slide"><img src="images\product\rx-3s.jpg" alt=""></div>
+			<div class="slide"><img src="images\product\dsaeaa0501.jpg" alt=""></div>
+
+			<div class="slide"><img src="images\product\h045638.jpg" alt=""></div>
+            <div class="slide"><img src="images\product\ca0514.jpg" alt=""></div>
+			<div class="slide"><img src="images\product\ca0515.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="모니터암" data-en="Monitor Arms">모니터암</h3>
+        <p class="product-desc" 
+			data-ko="다양한 업무환경에 맞춰 화면 위치를 자유롭게 조절할 수 있습니다. 데스크 공간을 효율적으로 활용하고 사용자의 자세 개선을 돕습니다." 
+			data-en="Designed for flexible screen positioning across various work environments. It helps optimize desk space and supports better user posture.">
+          다양한 업무환경에 맞춰 화면 위치를 자유롭게 조절할 수 있습니다. 데스크 공간을 효율적으로 활용하고 사용자의 자세 개선을 돕습니다.
+        </p>
+      </div>
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="images/desk-frame-1.jpg" alt=""></div>
+            <div class="slide"><img src="images/desk-frame-2.jpg" alt=""></div>
+            <div class="slide"><img src="images/desk-frame-3.jpg" alt=""></div>
+            <div class="slide"><img src="images/desk-frame-4.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="높이조절 데스크 프레임" data-en="Height Adjustable Desk Frames">높이조절 데스크 프레임</h3>
+        <p class="product-desc" data-ko="전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다." data-en="Electric height adjustment enables smooth transitions between sitting and standing. Suitable for offices, home offices, and project furniture.">
+          전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다.
+        </p>
+      </div>
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="images/custom-furniture-1.jpg" alt=""></div>
+            <div class="slide"><img src="images/custom-furniture-2.jpg" alt=""></div>
+            <div class="slide"><img src="images/custom-furniture-3.jpg" alt=""></div>
+            <div class="slide"><img src="images/custom-furniture-4.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="제작가구" data-en="Custom Furniture">제작가구</h3>
+        <p class="product-desc" data-ko="공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 구성할 수 있습니다." data-en="Custom furniture can be developed according to space, dimensions, and usage. Materials, colors, and structures can be tailored by project.">
+          공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 구성할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="images\H045619.jpg" alt=""></div>
+            <div class="slide"><img src="images/accessory-2.jpg" alt=""></div>
+            <div class="slide"><img src="images/accessory-3.jpg" alt=""></div>
+            <div class="slide"><img src="images/accessory-4.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="데스크 액세서리" data-en="Desk Accessories">데스크 액세서리</h3>
+        <p class="product-desc" data-ko="케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 작은 부품까지 통일된 업무공간 구성이 가능합니다." data-en="Accessories improve desk usability through cable management, power access, and storage support. They help create a unified workspace.">
+          케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 작은 부품까지 통일된 업무공간 구성이 가능합니다.
+        </p>
+      </div>
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="images/storage-1.jpg" alt=""></div>
+            <div class="slide"><img src="images/storage-2.jpg" alt=""></div>
+            <div class="slide"><img src="images/storage-3.jpg" alt=""></div>
+            <div class="slide"><img src="images/storage-4.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="캐비닛 및 수납제품" data-en="Cabinets & Storage">캐비닛 및 수납제품</h3>
+        <p class="product-desc" data-ko="업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다." data-en="Storage solutions help organize documents, personal items, and shared office supplies. They improve order and usability in the workplace.">
+          업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다.
+        </p>
+      </div>
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="images/chair-1.jpg" alt=""></div>
+            <div class="slide"><img src="images/chair-2.jpg" alt=""></div>
+            <div class="slide"><img src="images/chair-3.jpg" alt=""></div>
+            <div class="slide"><img src="images/chair-4.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="사무용 의자" data-en="Office Chairs">사무용 의자</h3>
+        <p class="product-desc" data-ko="장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다." data-en="Office chairs designed for comfort and support during long working hours. Options can be selected according to workspace design and use.">
+          장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="product-card">
+        <div class="slider" data-slider>
+          <div class="slider-track">
+            <div class="slide"><img src="C:\Users\prsdt\Documents\2XSix\008 홈페이지 변경\WB12.jpg" alt=""></div>
+            <div class="slide"><img src="images/oem-2.jpg" alt=""></div>
+            <div class="slide"><img src="images/oem-3.jpg" alt=""></div>
+            <div class="slide"><img src="images/oem-4.jpg" alt=""></div>
+          </div>
+          <button class="slide-btn prev">‹</button>
+          <button class="slide-btn next">›</button>
+          <div class="dots"></div>
+        </div>
+        <h3 data-ko="OEM, ODM 지원" data-en="OEM & ODM Support">OEM, ODM 지원</h3>
+        <p class="product-desc" data-ko="브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다." data-en="We support OEM and ODM supply for brands, distributors, and project clients. Specifications, packaging, and delivery terms can be discussed.">
+          브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="references">
+  <div class="container">
+    <h2 data-ko="프로젝트 레퍼런스" data-en="Project References">프로젝트 레퍼런스</h2>
+
+    <div class="year-block">
+      <div class="year-title">2025</div>
+      <div class="project-item">
+        <div class="project-title" onclick="toggleProject(this)">2025 Office Project A</div>
+        <div class="project-images">
+          <div class="slider" data-slider>
+            <div class="slider-track">
+              <div class="slide"><img src="images\achive\P2025001_001_N.jpg" alt=""></div>
+              <div class="slide"><img src="images\achive\P2025001_002_N.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2025-a-3.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2025-a-4.jpg" alt=""></div>
+            </div>
+            <button class="slide-btn prev">‹</button>
+            <button class="slide-btn next">›</button>
+            <div class="dots"></div>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container wrap">
-        <div>
-          <div class="kv">
-            <img src="OGOL.png" alt="Global supplier in B2B furniture market" />
-          </div>
-
-          <h1>Two by six, a growing partner in the B2B furniture industry.</h1>
-
-          <p>
-            We are steadily advancing as a trusted partner in the B2B furniture sector, supporting clients from early concept through to reliable delivery.
-			Whether you require project-based engagements, long-term supply programs, or end-to-end support for building your own brand, our team provides attentive service, technical guidance, and consistent execution.
-			Our product capabilities span the full furniture category—including;
-			<h3>
-			Height-adjustable desk frames (HAT), Monitor arms, Seatings and Chair foldable bases, PC holders, fasteners (bolts and nuts), Steel drawer and cabinets, as well as wooden cabinets for both office and residential applications.
-			</h3>
-			With established production in Korea and China, we can meet your preferred country-of-origin requirements while maintaining strict quality control across sites.
-			Rather than competing on the lowest price, we prioritize durable materials, precise manufacturing, and dependable lead times to deliver superior value at a rational, performance-based price point.
-          </p>
-
-          <div class="cta">
-			<a class="btn ghost" href="#Preference" id="btnPref" aria-controls="Preference" aria-expanded="false">Project reference</a>
-          </div>
-
-          <!-- Toggle Section -->
-          <section id="Preference" aria-hidden="true"
-            style="overflow:hidden; max-height:0; transition:max-height .3s ease; margin-top:10px;">
-            <ul style="list-style:none; padding:12px 0 0; margin:0;">
-              <li>Aug.2023 <h3>HD Hyundai Project in Korea</h3></li>
-              <li>Apr.2024 <h3>Hyundai Steel Project in Korea</h3></li>
-              <li>Apr.2025 <h3>SK-C Tower Project in Korea</h3></li>
-              <li>Aug.2025 <h3>Cheil Office Project in Thailand</h3></li>
-              <li>Sep.2025 <h3>GM Motors Project in Korea</h3></li>
-			  <li>Oct.2025 <h3>Samsung Life Project in Korea</h3></li>
-              <li>Nov.2025 <h3>NH NongHyup Bank Gyeonggi Headquarters in Korea</h3></li>
-			</ul>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-        <h2 style="margin:0 0 14px; font-size:28px">Contact & Map</h2>
-        <div class="grid">
-          <div class="panel">
-            <ul class="list">
-              <li><div class="label">E-mail</div><div><a href="mailto:info@2xsix.com">info@2xsix.com</a></div></li>
-              <li><div class="label">Phone</div><div><a href="tel:0234022206">+82-2-3402-2206</a></div></li>
-              <li><div class="label">Office</div><div>B-618, 128, Beobwon-ro, Songpa-Gu, Seoul, Korea 05854</div></li>
-              <li><div class="label">Showroom</div><div>B-517, 128, Beobwon-ro, Songpa-Gu, Seoul, Korea 05854</div></li>
-            </ul>
-          </div>
-          <div class="panel" style="padding:0; overflow:hidden">
-            <iframe title="2XSix Location" width="100%" height="320" style="border:0"
-              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%B2%95%EC%9B%90%EB%A1%9C%20128%20SK%20V1%20%EB%A9%94%ED%8A%B8%EB%A1%9C%EC%8B%9C%ED%8B%B0%20B%EB%8F%99%20618%ED%98%B8&output=embed">
-            </iframe>
+    <div class="year-block">
+      <div class="year-title">2024</div>
+      <div class="project-item">
+        <div class="project-title" onclick="toggleProject(this)">2024 Workspace Project A</div>
+        <div class="project-images">
+          <div class="slider" data-slider>
+            <div class="slider-track">
+              <div class="slide"><img src="images/project-2024-a-1.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2024-a-2.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2024-a-3.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2024-a-4.jpg" alt=""></div>
+            </div>
+            <button class="slide-btn prev">‹</button>
+            <button class="slide-btn next">›</button>
+            <div class="dots"></div>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <footer>
-    <div class="container">© <span id="y">2025</span> 2XSix Inc · <a href="mailto:info@2xsix.com">info@2xsix.com</a> · <a href="tel:0234022206">+82-2-3402-2206</a></div>
-  </footer>
+    <div class="year-block">
+      <div class="year-title">2023</div>
+      <div class="project-item">
+        <div class="project-title" onclick="toggleProject(this)">2023 Furniture Project A</div>
+        <div class="project-images">
+          <div class="slider" data-slider>
+            <div class="slider-track">
+              <div class="slide"><img src="images/project-2023-a-1.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2023-a-2.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2023-a-3.jpg" alt=""></div>
+              <div class="slide"><img src="images/project-2023-a-4.jpg" alt=""></div>
+            </div>
+            <button class="slide-btn prev">‹</button>
+            <button class="slide-btn next">›</button>
+            <div class="dots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <script>
-    // Year Automatic Update
-    document.getElementById('y').textContent = new Date().getFullYear();
+  </div>
+</section>
 
-    // Project reference toggle
-    (function(){
-      const btn = document.getElementById('btnPref');
-      const panel = document.getElementById('Preference');
-      let open = false;
+<section id="contact">
+  <div class="container">
+    <h2 data-ko="문의하기" data-en="Contact Us">문의하기</h2>
 
-      function setOpen(state){
-        open = state;
-        if(open){
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-          panel.setAttribute('aria-hidden','false');
-          btn.setAttribute('aria-expanded','true');
-        }else{
-          panel.style.maxHeight = '0';
-          panel.setAttribute('aria-hidden','true');
-          btn.setAttribute('aria-expanded','false');
-        }
+    <form id="inquiryForm">
+      <div class="form-field">
+        <label for="company" data-ko="회사명" data-en="Company">회사명</label>
+        <input
+          type="text"
+          id="company"
+          name="company"
+          data-placeholder-ko="회사명을 입력해 주세요"
+          data-placeholder-en="Please enter your company name"
+          placeholder="회사명을 입력해 주세요"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="name" data-ko="담당자명" data-en="Contact Person">담당자명</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          data-placeholder-ko="담당자명을 입력해 주세요"
+          data-placeholder-en="Please enter the contact person's name"
+          placeholder="담당자명을 입력해 주세요"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="email" data-ko="이메일" data-en="Email">이메일</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          data-placeholder-ko="이메일 주소를 입력해 주세요"
+          data-placeholder-en="Please enter your email address"
+          placeholder="이메일 주소를 입력해 주세요"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="phone" data-ko="연락처" data-en="Phone">연락처</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          data-placeholder-ko="연락처를 입력해 주세요"
+          data-placeholder-en="Please enter your phone number"
+          placeholder="연락처를 입력해 주세요"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="category" data-ko="주요 문의 사항" data-en="Main Inquiry Type">주요 문의 사항</label>
+        <select id="category" name="category" required>
+          <option value="" data-ko="문의 유형을 선택해 주세요" data-en="Please select an inquiry type">
+            문의 유형을 선택해 주세요
+          </option>
+          <option value="monitor-arm" data-ko="모니터암 구매" data-en="Monitor Arm Purchase">
+            모니터암 구매
+          </option>
+          <option value="desk-frame" data-ko="높이조절 데스크 프레임 구매" data-en="Height Adjustable Desk Frame Purchase">
+            높이조절 데스크 프레임 구매
+          </option>
+          <option value="custom-furniture" data-ko="제작가구 의뢰" data-en="Custom Furniture Request">
+            제작가구 의뢰
+          </option>
+          <option value="import-export" data-ko="수출 및 수입의뢰" data-en="Export / Import Request">
+            수출 및 수입의뢰
+          </option>
+          <option value="oem-odm" data-ko="OEM/ODM 사업문의" data-en="OEM/ODM Business Inquiry">
+            OEM/ODM 사업문의
+          </option>
+          <option value="other" data-ko="기타" data-en="Other">
+            기타
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="message" data-ko="문의 내용" data-en="Message">문의 내용</label>
+        <textarea
+          id="message"
+          name="message"
+          data-placeholder-ko="문의 내용을 입력해 주세요"
+          data-placeholder-en="Please enter your message"
+          placeholder="문의 내용을 입력해 주세요"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" data-ko="문의 보내기" data-en="Send Inquiry">문의 보내기</button>
+
+      <p id="formStatus" class="form-status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © Company Name. All rights reserved.
+</footer>
+
+<script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEObwNd0g2ZZ0vWkNCdcjDOE8e1Mu8D-qh2s5LoSJpSaw2VBKHcB-m9tit5mYCbirsOg/exec";
+
+  let currentLang = "ko";
+
+  function toggleLanguage() {
+    currentLang = currentLang === "ko" ? "en" : "ko";
+
+    document.querySelectorAll("[data-ko]").forEach(el => {
+      el.textContent = el.dataset[currentLang];
+    });
+
+    document.querySelectorAll("[data-placeholder-ko]").forEach(el => {
+      el.placeholder = el.dataset[`placeholder${currentLang === "ko" ? "Ko" : "En"}`];
+    });
+
+    document.querySelector(".lang-btn").textContent =
+      currentLang === "ko" ? "EN" : "KR";
+
+    document.documentElement.lang = currentLang;
+  }
+
+  function toggleProject(titleEl) {
+    const target = titleEl.nextElementSibling;
+    target.classList.toggle("active");
+  }
+
+  document.querySelectorAll("[data-slider]").forEach(slider => {
+    const track = slider.querySelector(".slider-track");
+    const slides = slider.querySelectorAll(".slide");
+    const prevBtn = slider.querySelector(".prev");
+    const nextBtn = slider.querySelector(".next");
+    const dotsBox = slider.querySelector(".dots");
+
+    let current = 0;
+    let startX = 0;
+    let isDragging = false;
+    let autoTimer = null;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.className = "dot";
+      dot.type = "button";
+
+      dot.addEventListener("click", () => {
+        current = index;
+        updateSlider();
+        restartAuto();
+      });
+
+      dotsBox.appendChild(dot);
+    });
+
+    const dots = slider.querySelectorAll(".dot");
+
+    function updateSlider() {
+      track.style.transform = `translateX(-${current * 100}%)`;
+
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === current);
+      });
+    }
+
+    function nextSlide() {
+      current = current === slides.length - 1 ? 0 : current + 1;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      current = current === 0 ? slides.length - 1 : current - 1;
+      updateSlider();
+    }
+
+    function startAuto() {
+      stopAuto();
+      autoTimer = setInterval(nextSlide, 4000);
+    }
+
+    function stopAuto() {
+      if (autoTimer) clearInterval(autoTimer);
+    }
+
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      restartAuto();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      restartAuto();
+    });
+
+    slider.addEventListener("mouseenter", stopAuto);
+    slider.addEventListener("mouseleave", startAuto);
+
+    slider.addEventListener("mousedown", e => {
+      isDragging = true;
+      startX = e.clientX;
+      slider.classList.add("dragging");
+      stopAuto();
+    });
+
+    window.addEventListener("mouseup", e => {
+      if (!isDragging) return;
+
+      const diff = e.clientX - startX;
+
+      if (diff > 40) {
+        prevSlide();
+      } else if (diff < -40) {
+        nextSlide();
       }
 
-      btn.addEventListener('click', function(e){
-        e.preventDefault();           // Anti-Anker_Jump
-        setOpen(!open);
+      isDragging = false;
+      slider.classList.remove("dragging");
+      startAuto();
+    });
+
+    slider.addEventListener("touchstart", e => {
+      isDragging = true;
+      startX = e.touches[0].clientX;
+      stopAuto();
+    });
+
+    slider.addEventListener("touchend", e => {
+      if (!isDragging) return;
+
+      const endX = e.changedTouches[0].clientX;
+      const diff = endX - startX;
+
+      if (diff > 40) {
+        prevSlide();
+      } else if (diff < -40) {
+        nextSlide();
+      }
+
+      isDragging = false;
+      startAuto();
+    });
+
+    updateSlider();
+    startAuto();
+  });
+
+  const inquiryForm = document.getElementById("inquiryForm");
+  const formStatus = document.getElementById("formStatus");
+
+  inquiryForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const submitBtn = inquiryForm.querySelector('button[type="submit"]');
+    const categorySelect = document.getElementById("category");
+    const selectedCategoryText = categorySelect.options[categorySelect.selectedIndex].textContent;
+
+    formStatus.className = "form-status";
+    formStatus.textContent = currentLang === "ko"
+      ? "문의 내용을 전송하고 있습니다."
+      : "Sending your inquiry.";
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = currentLang === "ko" ? "전송 중..." : "Sending...";
+
+    const formData = new FormData(inquiryForm);
+
+    formData.append("categoryText", selectedCategoryText);
+    formData.append("language", currentLang);
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
       });
 
-      window.addEventListener('resize', () => {
-        if(open) panel.style.maxHeight = panel.scrollHeight + 'px';
-      });
-    })();
-  </script>
+      formStatus.className = "form-status success";
+      formStatus.textContent = currentLang === "ko"
+        ? "문의가 접수되었습니다. 빠르게 연락드리겠습니다."
+        : "Your inquiry has been submitted. We will contact you shortly.";
+
+      inquiryForm.reset();
+
+    } catch (error) {
+      formStatus.className = "form-status error";
+      formStatus.textContent = currentLang === "ko"
+        ? "전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+        : "An error occurred while sending. Please try again later.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = currentLang === "ko" ? "문의 보내기" : "Send Inquiry";
+    }
+  });
+</script>
+
 </body>
 </html>
-
-
-
