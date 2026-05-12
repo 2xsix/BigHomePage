@@ -47,10 +47,16 @@
       padding: 6px 12px;
       cursor: pointer;
       font-weight: 700;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: #FE882E;
+      border-color: #FE882E;
     }
 
     .contact-btn {
-      background: #111;
+      background: #626365;
       color: #fff;
       padding: 8px 16px;
       border-radius: 20px;
@@ -105,7 +111,6 @@
       overflow: hidden;
       background: #f4f4f4;
       cursor: grab;
-      padding: 0 18px;
     }
 
     .slider.dragging {
@@ -119,24 +124,23 @@
 
     .slide {
       min-width: 100%;
-      padding: 0 4px;
+      aspect-ratio: 3 / 2;
       flex-shrink: 0;
+      overflow: hidden;
+      background: #f4f4f4;
     }
 
-.slide img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  background: #ddd;
-}
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #ddd;
+    }
 
-/* 프로젝트 레퍼런스 이미지 - 데스크탑 크게 표시 */
-#references .slide img {
-  width: 100%;
-  height: clamp(420px, 58vh, 720px);
-  object-fit: contain;
-  background: #f4f4f4;
-}
+    #references .slide img {
+      object-fit: cover;
+      background: #f4f4f4;
+    }
 
     .slide-btn {
       position: absolute;
@@ -161,8 +165,8 @@
       opacity: 1;
     }
 
-    .prev { left: 24px; }
-    .next { right: 24px; }
+    .prev { left: 14px; }
+    .next { right: 14px; }
 
     .dots {
       position: absolute;
@@ -268,14 +272,16 @@
       border-radius: 8px;
       font-size: 15px;
     }
-
+textarea {
+  font-family: Arial, sans-serif;
+}
     textarea {
       min-height: 140px;
       resize: vertical;
     }
 
     button[type="submit"] {
-      background: #111;
+      background: #626365;
       color: #fff;
       border: 0;
       padding: 15px;
@@ -284,24 +290,37 @@
       cursor: pointer;
     }
 
-    footer {
-      padding: 35px 20px;
-      background: #111;
-      color: #aaa;
-      text-align: center;
-      font-size: 14px;
+    button[type="submit"]:hover {
+      background: #555658;
     }
 
+footer {
+  background: #fff;
+  border-top: 1px solid #626365;
+  padding: 18px 20px;
+  color: #626365;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-inner p {
+  font-size: 13px;
+  color: #626365;
+  line-height: 1.5;
+}
     @media (max-width: 768px) {
   nav { gap: 12px; font-size: 13px; }
   nav a:not(.contact-btn) { display: none; }
   .hero h1 { font-size: 30px; }
   .hero p { font-size: 16px; }
-  .slider { padding: 0 14px; }
-
-  #references .slide img {
-    height: 220px;
-    object-fit: cover;
+  .slide-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
   }
 }
   </style>
@@ -320,7 +339,7 @@
       <a href="#products" data-ko="제품" data-en="Products">제품</a>
       <a href="#references" data-ko="프로젝트" data-en="Projects">프로젝트</a>
       <button class="lang-btn" onclick="toggleLanguage()">EN</button>
-      <a href="#contact" class="contact-btn" data-ko="문의하기" data-en="Contact">문의하기</a>
+      <a href="#contact" class="contact-btn" data-ko="문의하기" data-en="Contact">상담하기</a>
     </nav>
   </div>
 </header>
@@ -356,17 +375,16 @@
       <div class="product-card">
         <div class="slider" data-slider>
           <div class="slider-track">
-            <div class="slide"><img src="images\product\RX-6S.jpg" alt=""></div>
-			<div class="slide"><img src="images\product\RX-7DS.jpg" alt=""></div>
-            <div class="slide"><img src="images\product\RX-8S.jpg" alt=""></div>
-			<div class="slide"><img src="images\product\RX-8D.jpg" alt=""></div>
-
-			<div class="slide"><img src="images\product\RX-3S.jpg" alt=""></div>
-			<div class="slide"><img src="images\product\DSAEAA0501.jpg" alt=""></div>
-
-			<div class="slide"><img src="images\product\H045638.jpg" alt=""></div>
-            <div class="slide"><img src="images\product\CA0514.jpg" alt=""></div>
-			<div class="slide"><img src="images\product\CA0515.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/RX-6S.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/RX-7DS.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/RX-8S.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/RX-8D.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/RX-3S.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/DSAEAA0501.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/H043790.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/H045638.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/CA0514.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/CA0515.jpg" alt=""></div>
           </div>
           <button class="slide-btn prev">‹</button>
           <button class="slide-btn next">›</button>
@@ -383,10 +401,10 @@
       <div class="product-card">
         <div class="slider" data-slider>
           <div class="slider-track">
-            <div class="slide"><img src="images/desk-frame-1.jpg" alt=""></div>
-            <div class="slide"><img src="images/desk-frame-2.jpg" alt=""></div>
-            <div class="slide"><img src="images/desk-frame-3.jpg" alt=""></div>
-            <div class="slide"><img src="images/desk-frame-4.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_0001.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_0002.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_0003.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_0004.jpg" alt=""></div>
           </div>
           <button class="slide-btn prev">‹</button>
           <button class="slide-btn next">›</button>
@@ -419,10 +437,11 @@
       <div class="product-card">
         <div class="slider" data-slider>
           <div class="slider-track">
-            <div class="slide"><img src="images\product\H045619.jpg" alt=""></div>
-            <div class="slide"><img src="images/accessory-2.jpg" alt=""></div>
-            <div class="slide"><img src="images/accessory-3.jpg" alt=""></div>
-            <div class="slide"><img src="images/accessory-4.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/H045619.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_1001.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_1002.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_1003.jpg" alt=""></div>
+			<div class="slide"><img src="images/product/P_1004.jpg" alt=""></div>
           </div>
           <button class="slide-btn prev">‹</button>
           <button class="slide-btn next">›</button>
@@ -437,10 +456,9 @@
       <div class="product-card">
         <div class="slider" data-slider>
           <div class="slider-track">
-            <div class="slide"><img src="images/storage-1.jpg" alt=""></div>
-            <div class="slide"><img src="images/storage-2.jpg" alt=""></div>
-            <div class="slide"><img src="images/storage-3.jpg" alt=""></div>
-            <div class="slide"><img src="images/storage-4.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/PC_1001_N.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/PC_1002_n.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/PC_1003_n.jpg" alt=""></div>
           </div>
           <button class="slide-btn prev">‹</button>
           <button class="slide-btn next">›</button>
@@ -455,10 +473,10 @@
       <div class="product-card">
         <div class="slider" data-slider>
           <div class="slider-track">
-            <div class="slide"><img src="images/chair-1.jpg" alt=""></div>
-            <div class="slide"><img src="images/chair-2.jpg" alt=""></div>
-            <div class="slide"><img src="images/chair-3.jpg" alt=""></div>
-            <div class="slide"><img src="images/chair-4.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_2001.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_2002.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_2003.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/P_2004.jpg" alt=""></div>
           </div>
           <button class="slide-btn prev">‹</button>
           <button class="slide-btn next">›</button>
@@ -473,10 +491,8 @@
       <div class="product-card">
         <div class="slider" data-slider>
           <div class="slider-track">
-            <div class="slide"><img src="images\product\WB12.jpg" alt=""></div>
-            <div class="slide"><img src="images/oem-2.jpg" alt=""></div>
-            <div class="slide"><img src="images/oem-3.jpg" alt=""></div>
-            <div class="slide"><img src="images/oem-4.jpg" alt=""></div>
+            <div class="slide"><img src="images/product/WB12.jpg" alt=""></div>
+
           </div>
           <button class="slide-btn prev">‹</button>
           <button class="slide-btn next">›</button>
@@ -503,8 +519,8 @@
         <div class="project-images">
           <div class="slider" data-slider>
             <div class="slider-track">
-              <div class="slide"><img src="images\achive\P2025001_001_N.jpg" alt=""></div>
-              <div class="slide"><img src="images\achive\P2025001_002_N.jpg" alt=""></div>
+              <div class="slide"><img src="images/achive/P2025001_001_N.jpg" alt=""></div>
+              <div class="slide"><img src="images/achive/P2025001_002_N.jpg" alt=""></div>
               <div class="slide"><img src="images/project-2025-a-3.jpg" alt=""></div>
               <div class="slide"><img src="images/project-2025-a-4.jpg" alt=""></div>
             </div>
@@ -561,7 +577,7 @@
 
 <section id="contact">
   <div class="container">
-    <h2 data-ko="문의하기" data-en="Contact Us">문의하기</h2>
+    <h2 data-ko="문의하기" data-en="Contact Us">상담하기</h2>
 
     <form id="inquiryForm">
       <div class="form-field">
@@ -616,45 +632,45 @@
       </div>
 
       <div class="form-field">
-        <label for="category" data-ko="주요 문의 사항" data-en="Main Inquiry Type">주요 문의 사항</label>
+        <label for="category" data-ko="주요 사항" data-en="Main Inquiry Type">주요 사항</label>
         <select id="category" name="category" required>
-          <option value="" data-ko="문의 유형을 선택해 주세요" data-en="Please select an inquiry type">
-            문의 유형을 선택해 주세요
+          <option value="" data-ko="상담할 주요 내용을 하나만 선택해 주세요" data-en="Please select an inquiry type">
+            상담할 주요 내용을 알려주세요
           </option>
-          <option value="monitor-arm" data-ko="모니터암 구매" data-en="Monitor Arm Purchase">
-            모니터암 구매
-          </option>
-          <option value="desk-frame" data-ko="높이조절 데스크 프레임 구매" data-en="Height Adjustable Desk Frame Purchase">
-            높이조절 데스크 프레임 구매
-          </option>
-          <option value="custom-furniture" data-ko="제작가구 의뢰" data-en="Custom Furniture Request">
-            제작가구 의뢰
-          </option>
-          <option value="import-export" data-ko="수출 및 수입의뢰" data-en="Export / Import Request">
-            수출 및 수입의뢰
-          </option>
-          <option value="oem-odm" data-ko="OEM/ODM 사업문의" data-en="OEM/ODM Business Inquiry">
-            OEM/ODM 사업문의
-          </option>
-          <option value="other" data-ko="기타" data-en="Other">
-            기타
-          </option>
+		<option value="product-purchase" data-ko="제품 구매" data-en="Product Purchase">
+제품 구매 (모니터암,높이조절책상프레임 등)
+</option>
+		<option value="custom-furniture" data-ko="제작가구 의뢰" data-en="Custom Furniture Request">
+  제작가구 의뢰
+		</option>
+		<option value="import-export" data-ko="수출 및 수입 의뢰" data-en="Export / Import Request">
+  수출 및 수입 의뢰
+		</option>
+		<option value="oem-odm" data-ko="OEM/ODM 사업 문의" data-en="OEM/ODM Business Inquiry">
+  OEM/ODM 사업 문의
+		</option>
+		<option value="as" data-ko="AS 문의" data-en="After-Sales Service Inquiry">
+  AS 문의
+		</option>
+		<option value="other" data-ko="기타" data-en="Other">
+  기타
+		</option>
         </select>
       </div>
 
       <div class="form-field">
-        <label for="message" data-ko="문의 내용" data-en="Message">문의 내용</label>
+        <label for="message" data-ko="상담할 내용" data-en="Message">상담할 내용</label>
         <textarea
           id="message"
           name="message"
-          data-placeholder-ko="문의 내용을 입력해 주세요"
+          data-placeholder-ko="상담할 내용을 알려주세요"
           data-placeholder-en="Please enter your message"
-          placeholder="문의 내용을 입력해 주세요"
+          placeholder="상담할 내용을 알려주세요"
           required
         ></textarea>
       </div>
 
-      <button type="submit" data-ko="문의 보내기" data-en="Send Inquiry">문의 보내기</button>
+      <button type="submit" data-ko="상담신청" data-en="Send Inquiry">상담신청</button>
 
       <p id="formStatus" class="form-status"></p>
     </form>
@@ -662,9 +678,15 @@
 </section>
 
 <footer>
-  © Company Name. All rights reserved.
+  <div class="footer-inner">
+    <p
+      data-ko="© 2026 2XSix Inc. | 서울시 송파구 법원로 128 SK V1 B동 618호 | 쇼룸 517호"
+      data-en="© 2026 2XSix Inc. | B-618, 128 Beobwon-ro, Songpa-gu, Seoul, Korea | Showroom B-517"
+    >
+      © 2026 2XSIX Inc. | B-618, 128 Beobwon-ro, Songpa-gu, Seoul, Korea
+    </p>
+  </div>
 </footer>
-
 <script>
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEObwNd0g2ZZ0vWkNCdcjDOE8e1Mu8D-qh2s5LoSJpSaw2VBKHcB-m9tit5mYCbirsOg/exec";
 
@@ -682,7 +704,7 @@
     });
 
     document.querySelector(".lang-btn").textContent =
-      currentLang === "ko" ? "EN" : "KR";
+      currentLang === "ko" ? "EN" : "한글";
 
     document.documentElement.lang = currentLang;
   }
@@ -690,6 +712,60 @@
   function toggleProject(titleEl) {
     const target = titleEl.nextElementSibling;
     target.classList.toggle("active");
+  }
+
+  function createToastBox() {
+    if (document.getElementById("toastMessage")) return;
+
+    const toast = document.createElement("div");
+    toast.id = "toastMessage";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+
+    toast.style.position = "fixed";
+    toast.style.right = "24px";
+    toast.style.bottom = "24px";
+    toast.style.zIndex = "9999";
+    toast.style.maxWidth = "360px";
+    toast.style.padding = "16px 18px";
+    toast.style.borderRadius = "10px";
+    toast.style.background = "#626365";
+    toast.style.color = "#fff";
+    toast.style.fontSize = "15px";
+    toast.style.lineHeight = "1.5";
+    toast.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.18)";
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(16px)";
+    toast.style.pointerEvents = "none";
+    toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+
+    document.body.appendChild(toast);
+  }
+
+  let toastTimer = null;
+
+  function showToast(message, type = "success") {
+    createToastBox();
+
+    const toast = document.getElementById("toastMessage");
+
+    toast.textContent = message;
+
+    if (type === "success") {
+      toast.style.background = "#626365";
+    } else {
+      toast.style.background = "#9b2c2c";
+    }
+
+    toast.style.opacity = "1";
+    toast.style.transform = "translateY(0)";
+
+    if (toastTimer) clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(16px)";
+    }, 4200);
   }
 
   document.querySelectorAll("[data-slider]").forEach(slider => {
@@ -826,8 +902,8 @@
 
     formStatus.className = "form-status";
     formStatus.textContent = currentLang === "ko"
-      ? "문의 내용을 전송하고 있습니다."
-      : "Sending your inquiry.";
+      ? "상담 내용을 전송하고 있습니다."
+      : "Sending your consultation request.";
 
     submitBtn.disabled = true;
     submitBtn.textContent = currentLang === "ko" ? "전송 중..." : "Sending...";
@@ -844,21 +920,30 @@
         body: formData
       });
 
+      const successMessage = currentLang === "ko"
+        ? "상담 신청이 접수되었습니다. 빠르게 연락드리겠습니다."
+        : "Your consultation request has been submitted. We will contact you shortly.";
+
       formStatus.className = "form-status success";
-      formStatus.textContent = currentLang === "ko"
-        ? "문의가 접수되었습니다. 빠르게 연락드리겠습니다."
-        : "Your inquiry has been submitted. We will contact you shortly.";
+      formStatus.textContent = successMessage;
+
+      showToast(successMessage, "success");
 
       inquiryForm.reset();
 
     } catch (error) {
-      formStatus.className = "form-status error";
-      formStatus.textContent = currentLang === "ko"
+      const errorMessage = currentLang === "ko"
         ? "전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
         : "An error occurred while sending. Please try again later.";
+
+      formStatus.className = "form-status error";
+      formStatus.textContent = errorMessage;
+
+      showToast(errorMessage, "error");
+
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = currentLang === "ko" ? "문의 보내기" : "Send Inquiry";
+      submitBtn.textContent = currentLang === "ko" ? "상담 신청하기" : "Submit Request";
     }
   });
 </script>
