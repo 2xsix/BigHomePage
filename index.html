@@ -1,13 +1,41 @@
 <!DOCTYPE html>
-<html lang="ko">
+
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>투바이식스 | B2B 가구·가구부품 전문</title>
-  <meta name="description" content="투바이식스는 B2B 가구 및 가구부품 수입·공급 전문 기업입니다. 2XSIX is a B2B furniture and furniture parts supply company.">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; color: #222; line-height: 1.6; }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>투바이식스 | B2B 가구·가구부품 전문</title>
+
+<!-- Google Fonts (Noto Sans & Noto Sans KR) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+
+
+<meta content="투바이식스는 B2B 가구 및 가구부품 수입·공급 전문 기업입니다. 2XSix is a B2B furniture and furniture parts supply company." name="description"/>
+<style>
+
+    * { 
+        box-sizing: border-box; 
+        margin: 0; 
+        padding: 0; 
+        font-family: 'Noto Sans', 'Noto Sans KR', sans-serif; /* 모든 요소에 기본 적용 */
+    }
+
+
+    body { 
+        color: #222; 
+        line-height: 1.6; 
+        -webkit-font-smoothing: antialiased; /* 폰트를 더 매끄럽게 보이게 함 */
+    }
+
+
+    input, textarea, select, button {
+        font-family: 'Noto Sans', 'Noto Sans KR', sans-serif;
+    }
+
+    /* 아래부터는 기존에 작성하신 레이아웃 스타일(header, .hero 등)을 그대로 붙여넣으세요 */
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; user-select: none; pointer-events: none; }
 
@@ -41,19 +69,21 @@
       font-weight: 600;
     }
 
-    .lang-btn {
-      border: 1px solid #222;
-      background: #fff;
-      padding: 6px 12px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
+	.lang-btn {
+	  border: 1px solid #FE882E;
+	  background: #FE882E;
+	  color: #fff;
+	  padding: 6px 12px;
+	  cursor: pointer;
+	  font-weight: 700;
+	  transition: background 0.2s ease, border-color 0.2s ease;
+	}
 
-    .lang-btn:hover {
-      color: #FE882E;
-      border-color: #FE882E;
-    }
+	.lang-btn:hover {
+	  background: #626365;
+	  border-color: #626365;
+	  color: #fff;
+	}
 
     .contact-btn {
       background: #626365;
@@ -296,440 +326,369 @@ textarea {
     }
 
     button[type="submit"]:hover {
-      background: #555658;
+      background: #FE882E;
     }
 
-footer {
-  background: #fff;
-  border-top: 1px solid #626365;
-  padding: 18px 20px;
-  color: #626365;
-}
+	footer {
+	  background: #fff;
+	  border-top: 1px solid #626365;
+	  padding: 18px 20px;
+	  color: #626365;
+	}
 
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  text-align: center;
-}
+	.footer-inner {
+	  max-width: 1200px;
+	  margin: 0 auto;
+	  text-align: center;
+	}
 
-.footer-inner p {
-  font-size: 13px;
-  color: #626365;
-  line-height: 1.5;
-}
-    @media (max-width: 768px) {
-  nav { gap: 12px; font-size: 13px; }
-  nav a:not(.contact-btn) { display: none; }
-  .hero h1 { font-size: 30px; }
-  .hero p { font-size: 16px; }
-  .slide-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 22px;
-  }
-}
+	.footer-inner p {
+	  font-size: 13px;
+	  color: #626365;
+	  line-height: 1.5;
+	}
+		@media (max-width: 768px) {
+	  nav { gap: 12px; font-size: 13px; }
+	  nav a:not(.contact-btn) { display: none; }
+	  .hero h1 { font-size: 30px; }
+	  .hero p { font-size: 16px; }
+	  .slide-btn {
+		width: 32px;
+		height: 32px;
+		font-size: 22px;
+	  }
+	}
   </style>
 </head>
-
 <body>
-
 <header>
-  <div class="header-inner">
-    <a href="#" class="logo">
-      <img src="OGOL.png" alt="Company Logo" />
-    </a>
-
-    <nav>
-      <a href="#about" data-ko="회사소개" data-en="About">회사소개</a>
-      <a href="#products" data-ko="제품" data-en="Products">제품</a>
-      <a href="#references" data-ko="프로젝트" data-en="Projects">프로젝트</a>
-      <button class="lang-btn" onclick="toggleLanguage()">EN</button>
-      <a href="#contact" class="contact-btn" data-ko="문의하기" data-en="Contact">상담하기</a>
-    </nav>
-  </div>
+<div class="header-inner">
+<a class="logo" href="#">
+<img alt="Company Logo" src="OGOL.png"/>
+</a>
+<nav>
+<a data-en="About" data-ko="회사소개" href="#about"></a>
+<a data-en="Products" data-ko="제품" href="#products"></a>
+<a data-en="Projects" data-ko="프로젝트" href="#references"></a>
+<button class="lang-btn" onclick="toggleLanguage()">한글</button>
+<a class="contact-btn" data-en="Contact" data-ko="상담하기" href="#contact"></a>
+</nav>
+</div>
 </header>
 
 <section class="hero">
-  <div class="container">
-    <h1 data-ko="공간을 완성하는 오피스 솔루션" data-en="Office Solutions That Complete Your Space">
-      공간을 완성하는 오피스 솔루션
-    </h1>
-    <p data-ko="모니터암, 높이조절 데스크 프레임, 제작가구, 수납제품, 사무용 의자까지 고객의 업무환경에 맞는 제품을 제안합니다."
-       data-en="We provide monitor arms, height-adjustable desk frames, custom furniture, storage products, and office chairs tailored to your workspace.">
-      모니터암, 높이조절 데스크 프레임, 제작가구, 수납제품, 사무용 의자까지 고객의 업무환경에 맞는 제품을 제안합니다.
-    </p>
-  </div>
+<div class="container">
+<h1 
+data-en="A B2B Partner Elevating Furniture Value Through Precision Detail" 
+data-ko="디테일의 차이로 가구의 가치를 완성하는 B2B 파트너"></h1>
+
+<p 
+data-en="A single component and a change in detailed specifications can enhance the completeness and practical value of a product." 
+data-ko="부품 하나와 세부 사양의 변경으로 제품의 완성도와 사용 가치를 높입니다."></p>
+</div>
 </section>
 
 <section id="about">
-  <div class="container">
-    <h2 data-ko="회사소개" data-en="About Us">회사소개</h2>
-    <p data-ko="당사는 사무공간과 상업공간에 필요한 가구 및 오피스 솔루션을 공급하며, 고객사의 프로젝트 목적에 맞는 제품 구성과 OEM/ODM 지원을 제공합니다."
-       data-en="We supply furniture and office solutions for commercial and workplace environments, supporting product selection, project planning, and OEM/ODM requirements.">
-      당사는 사무공간과 상업공간에 필요한 가구 및 오피스 솔루션을 공급하며, 고객사의 프로젝트 목적에 맞는 제품 구성과 OEM/ODM 지원을 제공합니다.
-    </p>
-  </div>
+<div class="container">
+<h2 data-en="About Us" data-ko="회사소개"></h2>
+<p data-en="Since 2022, 2XSix has been providing optimized furniture, components, and hardware solutions to Korea’s leading furniture brands and manufacturers. We go beyond simple supply by proposing core components and designs that directly impact user comfort, such as ergonomic monitor arms, height-adjustable desk frames, and integrated wiring solutions.<br><br>The difference in a single small component determines the overall quality of the product. 2XSix builds product competitiveness alongside our partners through the most rational and precise hardware solutions." 
+data-ko="저희 투바이식스는 2022년부터 국내 주요 가구 브랜드 및 제조사에 최적화된 가구·가구부품과 하드웨어를 공급해 오고 있습니다. 단순히 제품을 전달하는 것에 그치지 않고, 인체공학적 모니터 암, 높이조절 데스크 프레임, 배선 솔루션 등 사용자의 편안함과 직결되는 핵심적인 부품과 설계를 제안합니다.
+
+작은 부품 하나의 차이가 제품 전체의 완성도를 결정합니다. 투바이식스는 가장 합리적이고 정교한 하드웨어 솔루션으로 파트너사 제품의 경쟁력을 함께 만들어갑니다."></p>
+</div>
 </section>
 
 <section id="products">
-  <div class="container">
-    <h2 data-ko="제품" data-en="Products">제품</h2>
+<div class="container">
+<h2 data-en="Products" data-ko="제품"></h2>
+<div class="product-grid">
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/RX-6S.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/RX-7DS.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/RX-8S.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/RX-8D.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/RX-3S.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/DSAEAA0501.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/H043790.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/H045638.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/CA0514.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/CA0515.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
 
-    <div class="product-grid">
+<h3 
+data-en="Monitor Arms" 
+data-ko="모니터암"></h3>
+<p class="product-desc" 
+data-en="Adaptable to various work environments, our monitor arms maximize desk space efficiency. We offer balanced dual-monitor solutions and customized configurations tailored to specific departmental needs." 
+data-ko="다양한 업무환경에 대응할 수 있고, 데스크 공간의 효율적인 활용을 가능하게 합니다. 책상 중앙에 듀얼 모니터암을 배치하는 균형잡힌 설치솔루션이나, 각 부서별 특성에 맞는 차별화도 가능합니다."></p>
+</div>
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/P_0001.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_0002.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_0003.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_0004.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+<h3 
+data-en="Height Adjustable Desk Frames" 
+data-ko="높이조절 데스크 프레임"></h3>
 
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/RX-6S.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/RX-7DS.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/RX-8S.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/RX-8D.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/RX-3S.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/DSAEAA0501.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/H043790.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/H045638.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/CA0514.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/CA0515.jpg" alt=""></div>
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="모니터암" data-en="Monitor Arms">모니터암</h3>
-        <p class="product-desc" 
-			data-ko="다양한 업무환경에 맞춰 화면 위치를 자유롭게 조절할 수 있습니다. 데스크 공간을 효율적으로 활용하고 사용자의 자세 개선을 돕습니다." 
-			data-en="Designed for flexible screen positioning across various work environments. It helps optimize desk space and supports better user posture.">
-          다양한 업무환경에 맞춰 화면 위치를 자유롭게 조절할 수 있습니다. 데스크 공간을 효율적으로 활용하고 사용자의 자세 개선을 돕습니다.
-        </p>
-      </div>
-
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/P_0001.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_0002.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_0003.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_0004.jpg" alt=""></div>
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="높이조절 데스크 프레임" data-en="Height Adjustable Desk Frames">높이조절 데스크 프레임</h3>
-        <p class="product-desc" data-ko="전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다." data-en="Electric height adjustment enables smooth transitions between sitting and standing. Suitable for offices, home offices, and project furniture.">
-          전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다.
-        </p>
-      </div>
-
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/PC_2001_n.jpg" alt=""></div>
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="제작가구" data-en="Custom Furniture">제작가구</h3>
-        <p class="product-desc" data-ko="공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 구성할 수 있습니다." data-en="Custom furniture can be developed according to space, dimensions, and usage. Materials, colors, and structures can be tailored by project.">
-          공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 구성할 수 있습니다.
-        </p>
-      </div>
-
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/H045619.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_1001.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_1002.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_1003.jpg" alt=""></div>
-			<div class="slide"><img src="images/product/P_1004.jpg" alt=""></div>
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="데스크 액세서리" data-en="Desk Accessories">데스크 액세서리</h3>
-        <p class="product-desc" data-ko="케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 작은 부품까지 통일된 업무공간 구성이 가능합니다." data-en="Accessories improve desk usability through cable management, power access, and storage support. They help create a unified workspace.">
-          케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 작은 부품까지 통일된 업무공간 구성이 가능합니다.
-        </p>
-      </div>
-
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/PC_1001_N.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/PC_1002_n.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/PC_1003_n.jpg" alt=""></div>
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="캐비닛 및 수납제품" data-en="Cabinets & Storage">캐비닛 및 수납제품</h3>
-        <p class="product-desc" data-ko="업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다." data-en="Storage solutions help organize documents, personal items, and shared office supplies. They improve order and usability in the workplace.">
-          업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다.
-        </p>
-      </div>
-
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/P_2001.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_2002.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_2003.jpg" alt=""></div>
-            <div class="slide"><img src="images/product/P_2004.jpg" alt=""></div>
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="사무용 의자" data-en="Office Chairs">사무용 의자</h3>
-        <p class="product-desc" data-ko="장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다." data-en="Office chairs designed for comfort and support during long working hours. Options can be selected according to workspace design and use.">
-          장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다.
-        </p>
-      </div>
-
-      <div class="product-card">
-        <div class="slider" data-slider>
-          <div class="slider-track">
-            <div class="slide"><img src="images/product/WB12.jpg" alt=""></div>
-
-          </div>
-          <button class="slide-btn prev">‹</button>
-          <button class="slide-btn next">›</button>
-          <div class="dots"></div>
-        </div>
-        <h3 data-ko="OEM, ODM 지원" data-en="OEM & ODM Support">OEM, ODM 지원</h3>
-        <p class="product-desc" data-ko="브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다." data-en="We support OEM and ODM supply for brands, distributors, and project clients. Specifications, packaging, and delivery terms can be discussed.">
-          브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다.
-        </p>
-      </div>
-
-    </div>
-  </div>
+<p class="product-desc" 
+data-en="Our electric height-adjustable frames allow for seamless transitions between sitting and standing. Featuring ultra-quiet operation for minimal distraction, they are ideal for executive suites, home offices, and professional project furniture." 
+data-ko="전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 특히 작동시 주변 사람들의 시선을 받지 않고도 움직이는 저소음으로, 고급사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다."></p>
+</div>
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/PC_2001_n.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+<h3 data-en="Custom Furniture" data-ko="제작가구"></h3>
+<p class="product-desc" 
+data-en="We support bespoke furniture production tailored to specific spatial dimensions and purposes. Materials, colors, and structures can be fully customized to meet project objectives." 
+data-ko="공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 다양한 구성이 가능합니다."></p>
+</div>
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/H045619.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_1001.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_1002.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_1003.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_1004.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+<h3 data-en="Desk Accessories" data-ko="데스크 액세서리"></h3>
+<p class="product-desc" 
+data-en="A product lineup designed to enhance usability through cable management, power connectivity, and storage support. It helps optimize space and eliminate cluttered desk environments." 
+data-ko="케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 공간 활용 및 정리되지 않은 책상에서 벗어날 수 있습니다."></p>
+</div>
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/PC_1001_N.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/PC_1002_n.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/PC_1003_n.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+<h3 data-en="Cabinets &amp; Storage" data-ko="캐비닛 및 수납제품"></h3>
+<p class="product-desc" 
+data-en="Storage solutions for the systematic organization of documents, personal items, and shared office supplies. These units enhance both the aesthetic order and functional utility of office spaces." 
+data-ko="업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다."></p>
+</div>
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/P_2001.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_2002.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_2003.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_2004.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_2005.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+<h3 data-en="Office Chairs" data-ko="사무용 의자"></h3>
+<p class="product-desc" 
+data-en="Designed for long-term ergonomic support and comfort. Select from world-renowned designer collections to match the design language and purpose of your workspace." 
+data-ko="장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 세계 유명 디자이너의 제품을 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다."></p>
+</div>
+<div class="product-card">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/product/P_3001.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_3002.jpg"/></div>
+<div class="slide"><img alt="" src="images/product/P_3003.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+<h3 data-en="OEM &amp; ODM Support" data-ko="OEM, ODM 지원"></h3>
+<p class="product-desc" 
+data-en="We provide OEM and ODM supply for brands, distributors, and large-scale projects, including folding lecture tables, lecterns, and system shelving. Custom specifications, packaging, and delivery terms are available for consultation." 
+data-ko="접이식 강의 테이블, 교탁, 시스템 선반장 등 브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다."></p>
+</div>
+</div>
+</div>
 </section>
-
 <section id="references">
-  <div class="container">
-    <h2 data-ko="프로젝트 레퍼런스" data-en="Project References">프로젝트 레퍼런스</h2>
-
-    <div class="year-block">
-      <div class="year-title">2025</div>
-      <div class="project-item">
-        <div class="project-title" onclick="toggleProject(this)">2025 Thailand Project</div>
-        <div class="project-images">
-          <div class="slider" data-slider>
-            <div class="slider-track">
-              <div class="slide"><img src="images/achive/P2025001_001_N.jpg" alt=""></div>
-              <div class="slide"><img src="images/achive/P2025001_002_N.jpg" alt=""></div>
-			  <div class="slide"><img src="images/achive/P2025001_003.jpg" alt=""></div>
-			  <div class="slide"><img src="images/achive/P2025001_004.jpg" alt=""></div>
-              <div class="slide"><img src="images/achive/P2025001_005_N.jpg" alt=""></div>
-            </div>
-            <button class="slide-btn prev">‹</button>
-            <button class="slide-btn next">›</button>
-            <div class="dots"></div>
-          </div>
-        </div>
-      </div>
-          <div class="project-item">
-        <div class="project-title" onclick="toggleProject(this)">2025 Seoul C-Tower Project </div>
-        <div class="project-images">
-          <div class="slider" data-slider>
-            <div class="slider-track">
-              <div class="slide"><img src="images/achive/P2025002_001.jpg" alt=""></div>
-              <div class="slide"><img src="images/achive/P2025002_002.jpg" alt=""></div>
-			  <div class="slide"><img src="images/achive/P2025002_003.jpg" alt=""></div>
-            </div>
-            <button class="slide-btn prev">‹</button>
-            <button class="slide-btn next">›</button>
-            <div class="dots"></div>
-          </div>
-        </div>
-      </div>
-	
-	
-	
-	</div>
-
-    <div class="year-block">
-      <div class="year-title">2024</div>
-      <div class="project-item">
-        <div class="project-title" onclick="toggleProject(this)">2024 Workspace Project A</div>
-        <div class="project-images">
-          <div class="slider" data-slider>
-            <div class="slider-track">
-              <div class="slide"><img src="images/project-2024-a-1.jpg" alt=""></div>
-              <div class="slide"><img src="images/project-2024-a-2.jpg" alt=""></div>
-              <div class="slide"><img src="images/project-2024-a-3.jpg" alt=""></div>
-              <div class="slide"><img src="images/project-2024-a-4.jpg" alt=""></div>
-            </div>
-            <button class="slide-btn prev">‹</button>
-            <button class="slide-btn next">›</button>
-            <div class="dots"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="year-block">
-      <div class="year-title">2023</div>
-      <div class="project-item">
-        <div class="project-title" onclick="toggleProject(this)">2023 Furniture Project A</div>
-        <div class="project-images">
-          <div class="slider" data-slider>
-            <div class="slider-track">
-              <div class="slide"><img src="images/project-2023-a-1.jpg" alt=""></div>
-              <div class="slide"><img src="images/project-2023-a-2.jpg" alt=""></div>
-              <div class="slide"><img src="images/project-2023-a-3.jpg" alt=""></div>
-              <div class="slide"><img src="images/project-2023-a-4.jpg" alt=""></div>
-            </div>
-            <button class="slide-btn prev">‹</button>
-            <button class="slide-btn next">›</button>
-            <div class="dots"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
+<div class="container">
+<h2 data-en="Project References" data-ko="프로젝트 레퍼런스"></h2>
+<div class="year-block">
+<div class="year-title">2025</div>
+<div class="project-item">
+<div class="project-title" onclick="toggleProject(this)">2025 Thailand Project</div>
+<div class="project-images">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/achive/P2025001_001_N.jpg"/></div>
+<div class="slide"><img alt="" src="images/achive/P2025001_002_N.jpg"/></div>
+<div class="slide"><img alt="" src="images/achive/P2025001_003.jpg"/></div>
+<div class="slide"><img alt="" src="images/achive/P2025001_004.jpg"/></div>
+<div class="slide"><img alt="" src="images/achive/P2025001_005_N.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" onclick="toggleProject(this)">2025 Seoul C-Tower Project </div>
+<div class="project-images">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/achive/P2025002_001.jpg"/></div>
+<div class="slide"><img alt="" src="images/achive/P2025002_002.jpg"/></div>
+<div class="slide"><img alt="" src="images/achive/P2025002_003.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="year-block">
+<div class="year-title">2024</div>
+<div class="project-item">
+<div class="project-title" onclick="toggleProject(this)">2024 Workspace Project A</div>
+<div class="project-images">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/project-2024-a-1.jpg"/></div>
+<div class="slide"><img alt="" src="images/project-2024-a-2.jpg"/></div>
+<div class="slide"><img alt="" src="images/project-2024-a-3.jpg"/></div>
+<div class="slide"><img alt="" src="images/project-2024-a-4.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="year-block">
+<div class="year-title">2023</div>
+<div class="project-item">
+<div class="project-title" onclick="toggleProject(this)">2023 Furniture Project A</div>
+<div class="project-images">
+<div class="slider" data-slider="">
+<div class="slider-track">
+<div class="slide"><img alt="" src="images/project-2023-a-1.jpg"/></div>
+<div class="slide"><img alt="" src="images/project-2023-a-2.jpg"/></div>
+<div class="slide"><img alt="" src="images/project-2023-a-3.jpg"/></div>
+<div class="slide"><img alt="" src="images/project-2023-a-4.jpg"/></div>
+</div>
+<button class="slide-btn prev">‹</button>
+<button class="slide-btn next">›</button>
+<div class="dots"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <section id="contact">
-  <div class="container">
-    <h2 data-ko="문의하기" data-en="Contact Us">상담하기</h2>
-
-    <form id="inquiryForm">
-      <div class="form-field">
-        <label for="company" data-ko="회사명" data-en="Company">회사명</label>
-        <input
-          type="text"
-          id="company"
-          name="company"
-          data-placeholder-ko="회사명을 입력해 주세요"
-          data-placeholder-en="Please enter your company name"
-          placeholder="회사명을 입력해 주세요"
-          required
-        />
-      </div>
-
-      <div class="form-field">
-        <label for="name" data-ko="담당자명" data-en="Contact Person">담당자명</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          data-placeholder-ko="담당자명을 입력해 주세요"
-          data-placeholder-en="Please enter the contact person's name"
-          placeholder="담당자명을 입력해 주세요"
-          required
-        />
-      </div>
-
-      <div class="form-field">
-        <label for="email" data-ko="이메일" data-en="Email">이메일</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          data-placeholder-ko="이메일 주소를 입력해 주세요"
-          data-placeholder-en="Please enter your email address"
-          placeholder="이메일 주소를 입력해 주세요"
-          required
-        />
-      </div>
-
-      <div class="form-field">
-        <label for="phone" data-ko="연락처" data-en="Phone">연락처</label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          data-placeholder-ko="연락처를 입력해 주세요"
-          data-placeholder-en="Please enter your phone number"
-          placeholder="연락처를 입력해 주세요"
-        />
-      </div>
-
-      <div class="form-field">
-        <label for="category" data-ko="주요 사항" data-en="Main Inquiry Type">주요 사항</label>
-        <select id="category" name="category" required>
-          <option value="" data-ko="상담할 주요 내용을 하나만 선택해 주세요" data-en="Please select an inquiry type">
-            상담할 주요 내용을 알려주세요
-          </option>
-		<option value="product-purchase" data-ko="제품 구매" data-en="Product Purchase">
-제품 구매 (모니터암,높이조절책상프레임 등)
-</option>
-		<option value="custom-furniture" data-ko="제작가구 의뢰" data-en="Custom Furniture Request">
-  제작가구 의뢰
-		</option>
-		<option value="import-export" data-ko="수출 및 수입 의뢰" data-en="Export / Import Request">
-  수출 및 수입 의뢰
-		</option>
-		<option value="oem-odm" data-ko="OEM/ODM 사업 문의" data-en="OEM/ODM Business Inquiry">
-  OEM/ODM 사업 문의
-		</option>
-		<option value="as" data-ko="AS 문의" data-en="After-Sales Service Inquiry">
-  AS 문의
-		</option>
-		<option value="other" data-ko="기타" data-en="Other">
-  기타
-		</option>
-        </select>
-      </div>
-
-      <div class="form-field">
-        <label for="message" data-ko="상담할 내용" data-en="Message">상담할 내용</label>
-        <textarea
-          id="message"
-          name="message"
-          data-placeholder-ko="상담할 내용을 알려주세요"
-          data-placeholder-en="Please enter your message"
-          placeholder="상담할 내용을 알려주세요"
-          required
-        ></textarea>
-      </div>
-
-      <button type="submit" data-ko="상담신청" data-en="Send Inquiry">상담신청</button>
-
-      <p id="formStatus" class="form-status"></p>
-    </form>
-  </div>
+<div class="container">
+<h2 data-en="Contact Us" data-ko="상담하기"></h2>
+<form id="inquiryForm">
+<div class="form-field">
+<label data-en="Company" data-ko="회사명" for="company"></label>
+<input data-placeholder-en="Please enter your company name" data-placeholder-ko="회사명을 입력해 주세요" id="company" name="company" placeholder="회사명을 입력해 주세요" required="" type="text"/>
+</div>
+<div class="form-field">
+<label data-en="Contact Person" data-ko="담당자명" for="name"></label>
+<input data-placeholder-en="Please enter the contact person's name" data-placeholder-ko="담당자명을 입력해 주세요" id="name" name="name" placeholder="담당자명을 입력해 주세요" required="" type="text"/>
+</div>
+<div class="form-field">
+<label data-en="Email" data-ko="이메일" for="email"></label>
+<input data-placeholder-en="Please enter your email address" data-placeholder-ko="이메일 주소를 입력해 주세요" id="email" name="email" placeholder="이메일 주소를 입력해 주세요" required="" type="email"/>
+</div>
+<div class="form-field">
+<label data-en="Phone" data-ko="연락처" for="phone"></label>
+<input data-placeholder-en="Please enter your phone number" data-placeholder-ko="연락처를 입력해 주세요" id="phone" name="phone" placeholder="연락처를 입력해 주세요" type="tel"/>
+</div>
+<div class="form-field">
+<label data-en="Main Inquiry Type" data-ko="주요 사항" for="category"></label>
+<select id="category" name="category" required="">
+<option data-en="Please select an inquiry type" data-ko="상담할 주요 내용을 하나만 선택해 주세요" value=""></option>
+<option data-en="Product Purchase" data-ko="제품 구매" value="product-purchase"></option>
+<option data-en="Custom Furniture Request" data-ko="제작가구 의뢰" value="custom-furniture"></option>
+<option data-en="Export / Import Request" data-ko="수출 및 수입 의뢰" value="import-export"></option>
+<option data-en="OEM/ODM Business Inquiry" data-ko="OEM/ODM 사업 문의" value="oem-odm"></option>
+<option data-en="After-Sales Service Inquiry" data-ko="AS 문의" value="as"></option>
+<option data-en="Other" data-ko="기타" value="other"></option>
+</select>
+</div>
+<div class="form-field">
+<label data-en="Message" data-ko="상담할 내용" for="message"></label>
+<textarea data-placeholder-en="Please enter your message" data-placeholder-ko="상담할 내용을 알려주세요" id="message" name="message" placeholder="상담할 내용을 알려주세요" required=""></textarea>
+</div>
+<button data-en="Send Inquiry" data-ko="상담신청" type="submit"></button>
+<p class="form-status" id="formStatus"></p>
+</form>
+</div>
 </section>
-
 <footer>
-  <div class="footer-inner">
-    <p
-      data-ko="© 2026 2XSix Inc. | 서울시 송파구 법원로 128 SK V1 B동 618호 | 쇼룸 517호"
-      data-en="© 2026 2XSix Inc. | B-618, 128 Beobwon-ro, Songpa-gu, Seoul, Korea | Showroom B-517"
-    >
-      © 2026 2XSix Inc. | 서울시 송파구 법원로 128 SK V1 B동 618호 | 쇼룸 517호
-    </p>
-  </div>
+<div class="footer-inner">
+<p data-en="© 2026 2XSix Inc. | B-618, 128 Beobwon-ro, Songpa-gu, Seoul, Korea | Showroom B-517" data-ko="© 2026 2XSix Inc. | 서울시 송파구 법원로 128 SK V1 B동 618호 | 쇼룸 517호"></p>
+</div>
 </footer>
 <script>
+
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEObwNd0g2ZZ0vWkNCdcjDOE8e1Mu8D-qh2s5LoSJpSaw2VBKHcB-m9tit5mYCbirsOg/exec";
 
-  let currentLang = "ko";
+  let currentLang = "en";
 
-  function toggleLanguage() {
-    currentLang = currentLang === "ko" ? "en" : "ko";
+  function setLanguage(lang) {
+    currentLang = lang;
 
-    document.querySelectorAll("[data-ko]").forEach(el => {
-      el.textContent = el.dataset[currentLang];
-    });
+document.querySelectorAll("[data-ko][data-en]").forEach(el => {
+  el.innerHTML = el.dataset[lang];
+});
 
-    document.querySelectorAll("[data-placeholder-ko]").forEach(el => {
-      el.placeholder = el.dataset[`placeholder${currentLang === "ko" ? "Ko" : "En"}`];
+    document.querySelectorAll("[data-placeholder-ko][data-placeholder-en]").forEach(el => {
+      el.placeholder = lang === "ko"
+        ? el.dataset.placeholderKo
+        : el.dataset.placeholderEn;
     });
 
     document.querySelector(".lang-btn").textContent =
-      currentLang === "ko" ? "EN" : "한글";
+      lang === "ko" ? "EN" : "한글";
 
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = lang;
   }
 
+  function toggleLanguage() {
+    setLanguage(currentLang === "ko" ? "en" : "ko");
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setLanguage("en");
+  });
   function toggleProject(titleEl) {
     const target = titleEl.nextElementSibling;
     target.classList.toggle("active");
@@ -968,6 +927,5 @@ footer {
     }
   });
 </script>
-
 </body>
 </html>
