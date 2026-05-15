@@ -5,14 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>투바이식스 | B2B 가구·가구부품 전문</title>
-
 <!-- Google Fonts (Noto Sans & Noto Sans KR) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Noto+Sans:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
 <meta content="투바이식스는 B2B 가구 및 가구부품 수입·공급 전문 기업입니다. 2XSix is a B2B furniture and furniture parts supply company." name="description"/>
 <style>
 
@@ -228,28 +224,62 @@
       background: #fff;
     }
 
-    .year-block { margin-bottom: 32px; }
+    .year-block {
+      margin-bottom: 0;
+      border-top: 1px solid #ddd;
+      background: #fff;
+    }
+
+    .year-block:last-child {
+      border-bottom: 1px solid #ddd;
+    }
 
     .year-title {
-      font-size: 26px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #111;
-      padding-bottom: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 18px 20px;
+      margin-bottom: 0;
+      background: #fafafa;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .year-count {
+      color: #FE882E;
+      font-size: 16px;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .year-projects {
+      display: none;
+      padding: 0;
+      border-top: 1px solid #eee;
+    }
+
+    .year-block.active .year-projects {
+      display: block;
     }
 
     .project-item {
-      border: 1px solid #ddd;
-      margin-bottom: 10px;
-      border-radius: 10px;
+      border: 0;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 0;
+      border-radius: 0;
       overflow: hidden;
       background: #fff;
     }
 
+    .year-projects .project-item:last-child {
+      border-bottom: 0;
+    }
+
 	.project-title {
-	  padding: 16px 18px;
+	  padding: 15px 20px 15px 34px;
 	  cursor: default;
 	  font-weight: 700;
-	  background: #fafafa;
+	  background: #fff;
 	
 	  display: flex;
 	  align-items: center;
@@ -259,6 +289,10 @@
 	
 	.project-title.has-images {
 	  cursor: pointer;
+	}
+
+	.project-title.has-images:hover {
+	  background: #fafafa;
 	}
 	
 	.project-title.has-images::after {
@@ -275,7 +309,9 @@
 
     .project-images {
       display: none;
-      padding: 16px;
+      padding: 16px 20px 20px 34px;
+      border-top: 1px solid #f0f0f0;
+      background: #fff;
     }
 
     .project-images.active { display: block; }
@@ -292,6 +328,10 @@
 	  font-size: 14px;
 	  text-align: center;
 	}
+
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
 
 
 
@@ -411,29 +451,20 @@ textarea {
 </nav>
 </div>
 </header>
-
 <section class="hero">
 <div class="container">
-<h1 
-data-en="A B2B Partner Elevating Furniture Value Through Precision Detail" 
-data-ko="디테일의 차이로 가구의 가치를 완성하는 B2B 파트너"></h1>
-
-<p 
-data-en="A single component and a change in detailed specifications can enhance the completeness and practical value of a product." 
-data-ko="부품 하나와 세부 사양의 변경으로 제품의 완성도와 사용 가치를 높입니다."></p>
+<h1 data-en="A B2B Partner Elevating Furniture Value Through Precision Detail" data-ko="디테일의 차이로 가구의 가치를 완성하는 B2B 파트너"></h1>
+<p data-en="A single component and a change in detailed specifications can enhance the completeness and practical value of a product." data-ko="부품 하나와 세부 사양의 변경으로 제품의 완성도와 사용 가치를 높입니다."></p>
 </div>
 </section>
-
 <section id="about">
 <div class="container">
 <h2 data-en="About Us" data-ko="회사소개"></h2>
-<p data-en="Since 2022, 2XSix has been providing optimized furniture, components, and hardware solutions to Korea’s leading furniture brands and manufacturers. We go beyond simple supply by proposing core components and designs that directly impact user comfort, such as ergonomic monitor arms, height-adjustable desk frames, and integrated wiring solutions.<br><br>The difference in a single small component determines the overall quality of the product. 2XSix builds product competitiveness alongside our partners through the most rational and precise hardware solutions." 
-data-ko="저희 투바이식스는 2022년부터 국내 주요 가구 브랜드 및 제조사에 최적화된 가구·가구부품과 하드웨어를 공급해 오고 있습니다. 단순히 제품을 전달하는 것에 그치지 않고, 인체공학적 모니터 암, 높이조절 데스크 프레임, 배선 솔루션 등 사용자의 편안함과 직결되는 핵심적인 부품과 설계를 제안합니다.
+<p data-en="Since 2022, 2XSix has been providing optimized furniture, components, and hardware solutions to Korea’s leading furniture brands and manufacturers. We go beyond simple supply by proposing core components and designs that directly impact user comfort, such as ergonomic monitor arms, height-adjustable desk frames, and integrated wiring solutions.&lt;br&gt;&lt;br&gt;The difference in a single small component determines the overall quality of the product. 2XSix builds product competitiveness alongside our partners through the most rational and precise hardware solutions." data-ko="저희 투바이식스는 2022년부터 국내 주요 가구 브랜드 및 제조사에 최적화된 가구·가구부품과 하드웨어를 공급해 오고 있습니다. 단순히 제품을 전달하는 것에 그치지 않고, 인체공학적 모니터 암, 높이조절 데스크 프레임, 배선 솔루션 등 사용자의 편안함과 직결되는 핵심적인 부품과 설계를 제안합니다.
 
 작은 부품 하나의 차이가 제품 전체의 완성도를 결정합니다. 투바이식스는 가장 합리적이고 정교한 하드웨어 솔루션으로 파트너사 제품의 경쟁력을 함께 만들어갑니다."></p>
 </div>
 </section>
-
 <section id="products">
 <div class="container">
 <h2 data-en="Products" data-ko="제품"></h2>
@@ -456,13 +487,8 @@ data-ko="저희 투바이식스는 2022년부터 국내 주요 가구 브랜드 
 <button class="slide-btn next">›</button>
 <div class="dots"></div>
 </div>
-
-<h3 
-data-en="Monitor Arms" 
-data-ko="모니터암"></h3>
-<p class="product-desc" 
-data-en="Adaptable to various work environments, our monitor arms maximize desk space efficiency. We offer balanced dual-monitor solutions and customized configurations tailored to specific departmental needs." 
-data-ko="다양한 업무환경에 대응할 수 있고, 데스크 공간의 효율적인 활용을 가능하게 합니다. 책상 중앙에 듀얼 모니터암을 배치하는 균형잡힌 설치솔루션이나, 각 부서별 특성에 맞는 차별화도 가능합니다."></p>
+<h3 data-en="Monitor Arms" data-ko="모니터암"></h3>
+<p class="product-desc" data-en="Adaptable to various work environments, our monitor arms maximize desk space efficiency. We offer balanced dual-monitor solutions and customized configurations tailored to specific departmental needs." data-ko="다양한 업무환경에 대응할 수 있고, 데스크 공간의 효율적인 활용을 가능하게 합니다. 책상 중앙에 듀얼 모니터암을 배치하는 균형잡힌 설치솔루션이나, 각 부서별 특성에 맞는 차별화도 가능합니다."></p>
 </div>
 <div class="product-card">
 <div class="slider" data-slider="">
@@ -476,13 +502,8 @@ data-ko="다양한 업무환경에 대응할 수 있고, 데스크 공간의 효
 <button class="slide-btn next">›</button>
 <div class="dots"></div>
 </div>
-<h3 
-data-en="Height Adjustable Desk Frames" 
-data-ko="높이조절 데스크 프레임"></h3>
-
-<p class="product-desc" 
-data-en="Our electric height-adjustable frames allow for seamless transitions between sitting and standing. Featuring ultra-quiet operation for minimal distraction, they are ideal for executive suites, home offices, and professional project furniture." 
-data-ko="전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 특히 작동시 주변 사람들의 시선을 받지 않고도 움직이는 저소음으로, 고급사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다."></p>
+<h3 data-en="Height Adjustable Desk Frames" data-ko="높이조절 데스크 프레임"></h3>
+<p class="product-desc" data-en="Our electric height-adjustable frames allow for seamless transitions between sitting and standing. Featuring ultra-quiet operation for minimal distraction, they are ideal for executive suites, home offices, and professional project furniture." data-ko="전동식 높이조절 구조로 앉은 자세와 선 자세를 자연스럽게 전환할 수 있습니다. 특히 작동시 주변 사람들의 시선을 받지 않고도 움직이는 저소음으로, 고급사무실, 홈오피스, 프로젝트 가구에 폭넓게 적용됩니다."></p>
 </div>
 <div class="product-card">
 <div class="slider" data-slider="">
@@ -494,9 +515,7 @@ data-ko="전동식 높이조절 구조로 앉은 자세와 선 자세를 자연�
 <div class="dots"></div>
 </div>
 <h3 data-en="Custom Furniture" data-ko="제작가구"></h3>
-<p class="product-desc" 
-data-en="We support bespoke furniture production tailored to specific spatial dimensions and purposes. Materials, colors, and structures can be fully customized to meet project objectives." 
-data-ko="공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 다양한 구성이 가능합니다."></p>
+<p class="product-desc" data-en="We support bespoke furniture production tailored to specific spatial dimensions and purposes. Materials, colors, and structures can be fully customized to meet project objectives." data-ko="공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원합니다. 소재, 색상, 구조를 프로젝트 목적에 맞게 다양한 구성이 가능합니다."></p>
 </div>
 <div class="product-card">
 <div class="slider" data-slider="">
@@ -512,9 +531,7 @@ data-ko="공간의 용도와 치수에 맞춰 맞춤형 가구 제작을 지원�
 <div class="dots"></div>
 </div>
 <h3 data-en="Desk Accessories" data-ko="데스크 액세서리"></h3>
-<p class="product-desc" 
-data-en="A product lineup designed to enhance usability through cable management, power connectivity, and storage support. It helps optimize space and eliminate cluttered desk environments." 
-data-ko="케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 공간 활용 및 정리되지 않은 책상에서 벗어날 수 있습니다."></p>
+<p class="product-desc" data-en="A product lineup designed to enhance usability through cable management, power connectivity, and storage support. It helps optimize space and eliminate cluttered desk environments." data-ko="케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성을 높이는 제품군입니다. 공간 활용 및 정리되지 않은 책상에서 벗어날 수 있습니다."></p>
 </div>
 <div class="product-card">
 <div class="slider" data-slider="">
@@ -528,9 +545,7 @@ data-ko="케이블 정리, 전원 연결, 수납 보조 등 데스크 사용성�
 <div class="dots"></div>
 </div>
 <h3 data-en="Cabinets &amp; Storage" data-ko="캐비닛 및 수납제품"></h3>
-<p class="product-desc" 
-data-en="Storage solutions for the systematic organization of documents, personal items, and shared office supplies. These units enhance both the aesthetic order and functional utility of office spaces." 
-data-ko="업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다."></p>
+<p class="product-desc" data-en="Storage solutions for the systematic organization of documents, personal items, and shared office supplies. These units enhance both the aesthetic order and functional utility of office spaces." data-ko="업무자료, 개인물품, 공용 비품을 체계적으로 보관할 수 있는 수납 솔루션입니다. 사무공간의 정리감과 활용도를 높입니다."></p>
 </div>
 <div class="product-card">
 <div class="slider" data-slider="">
@@ -547,9 +562,7 @@ data-ko="업무자료, 개인물품, 공용 비품을 체계적으로 보관할 
 <div class="dots"></div>
 </div>
 <h3 data-en="Office Chairs" data-ko="사무용 의자"></h3>
-<p class="product-desc" 
-data-en="Designed for long-term ergonomic support and comfort. Select from world-renowned designer collections to match the design language and purpose of your workspace." 
-data-ko="장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 세계 유명 디자이너의 제품을 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다."></p>
+<p class="product-desc" data-en="Designed for long-term ergonomic support and comfort. Select from world-renowned designer collections to match the design language and purpose of your workspace." data-ko="장시간 업무에 필요한 착좌감과 지지력을 고려한 사무용 의자입니다. 세계 유명 디자이너의 제품을 업무공간의 디자인과 사용 목적에 맞춰 선택할 수 있습니다."></p>
 </div>
 <div class="product-card">
 <div class="slider" data-slider="">
@@ -563,9 +576,7 @@ data-ko="장시간 업무에 필요한 착좌감과 지지력을 고려한 사�
 <div class="dots"></div>
 </div>
 <h3 data-en="OEM &amp; ODM Support" data-ko="OEM, ODM 지원"></h3>
-<p class="product-desc" 
-data-en="We provide OEM and ODM supply for brands, distributors, and large-scale projects, including folding lecture tables, lecterns, and system shelving. Custom specifications, packaging, and delivery terms are available for consultation." 
-data-ko="접이식 강의 테이블, 교탁, 시스템 선반장 등 브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다."></p>
+<p class="product-desc" data-en="We provide OEM and ODM supply for brands, distributors, and large-scale projects, including folding lecture tables, lecterns, and system shelving. Custom specifications, packaging, and delivery terms are available for consultation." data-ko="접이식 강의 테이블, 교탁, 시스템 선반장 등 브랜드, 유통사, 프로젝트 고객을 위한 OEM·ODM 공급을 지원합니다. 사양 조정, 패키지, 납품 조건까지 협의 가능합니다."></p>
 </div>
 </div>
 </div>
@@ -574,12 +585,61 @@ data-ko="접이식 강의 테이블, 교탁, 시스템 선반장 등 브랜드, 
 <div class="container">
 <h2 data-en="Project References" data-ko="프로젝트 레퍼런스"></h2>
 <div class="year-block">
-<div class="year-title">2025</div>
+<div class="year-title" onclick="toggleYear(this)"><span>2026 <span class="year-count">2</span></span></div><div class="year-projects">
+<div class="project-item">
+<div class="project-title" 
+data-en="P- | Gangnam-Gu Seoul | Monitor Arms" 
+data-ko="P사 | 서울 강남구 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="D- | Gangnam-Gu Seoul | Height Adjustable Desk Frame / Desk Frame" 
+data-ko="D사 | 서울 강남구 | 높이조절책상 프레임 / 책상 프레임">
+</div>
+</div>
+</div></div>
+
+<div class="year-block">
+<div class="year-title" onclick="toggleYear(this)"><span>2025 <span class="year-count">10</span></span></div><div class="year-projects">
+
+<div class="project-item">
+	<div class="project-title" 
+	data-en="S- | Jung-Gu Seoul | Bench Desks, Steel Drawer" 
+	data-ko="S사  | 서울 중구 | 벤치형 책상, 철재서랍">
+	</div>
+</div>
+<div class="project-item">
+	<div class="project-title" 
+	data-en="J- | Hwaseong | Office Chair, Desk Screen, Folding Table, Cabinet" 
+	data-ko="J사 | 화성 | 사무용 의자, 데스크 스크린, 접의식 강의테이블, 캐비닛">
+	</div>
+</div>
+<div class="project-item">
+	<div class="project-title" 
+	data-en="H- | Chennai, India | Desk Screen" 
+	data-ko="H사 | 인도 첸나이 | 데스크 스크린">
+	</div>
+</div>
+<div class="project-item">
+	<div class="project-title" 
+	data-en="W- | Songpa-Gu Seoul | Monitor Arms" 
+	data-ko="W사 | 서울 송파구 | 모니터암">
+	</div>
+</div>
+<div class="project-item">
+	<div class="project-title" 
+	data-en="S- | Chungju | Height Adjustable Desk Frame" 
+	data-ko="S사 | 청주 | 높이조절책상 프레임">
+	</div>
+</div>
+
+<!-- 이미지가 있는 프로젝트 예시 (시작)-->
 			<div class="project-item">
-			<div class="project-title has-images" onclick="toggleProject(this)"
-				data-ko="04월 | S사 C-Tower 프로젝트"
-				data-en="Apr. | S- C-Tower Project">
-			</div>
+				<div class="project-title has-images" 
+				data-en="S- | Jung-Gu Seoul | Screen Partition" 
+				data-ko="S사 | 서울 중구 | 스크린파티션" onclick="toggleProject(this)">
+				</div>
 			<div class="project-images">
 			<div class="slider" data-slider="">
 			<div class="slider-track">
@@ -593,11 +653,11 @@ data-ko="접이식 강의 테이블, 교탁, 시스템 선반장 등 브랜드, 
 			</div>
 			</div>
 			</div>
-      <!-- 이미지가 있는 프로젝트 예시 (시작)-->
+<!-- 이미지 프로젝트 예시 (끝)-->
 			<div class="project-item">
-			<div class="project-title has-images" onclick="toggleProject(this)"
-				data-ko="08월 | C사 태국 프로젝트"
-				data-en="Aug. | C- Thailand Project">
+			<div class="project-title has-images" 
+			data-en="C- | Bankkok Thailand | Office Chair, Desk Screen, Modular Storage, Pantry Chair, Cabinet" 
+			data-ko="C사 | 태국 방콕 | 사무용의자, 데스크 스트린, 모듈수납장, 휴게실의자, 캐비닛" onclick="toggleProject(this)">
 			</div>
 			<div class="project-images">
 			<div class="slider" data-slider="">
@@ -614,73 +674,148 @@ data-ko="접이식 강의 테이블, 교탁, 시스템 선반장 등 브랜드, 
 			</div>
 			</div>
 			</div>
-      <!-- 이미지 프로젝트 예시 (끝)-->
-      <!-- 이미지가 없는 프로젝트 예시 -->
+			
+<!-- 이미지가 없는 프로젝트 예시 -->
 <div class="project-item">
-  <div 
-    class="project-title"
-    data-ko="09월 | G사 인천 프로젝트"
-    data-en="Sep. | G- Incheon Project">
-  </div>
+	<div class="project-title" 
+	data-en="G- | Incheon | Monitor Arms" 
+	data-ko="G사 | 인천 | 모니터암">
+	</div>
+</div>
+<!-- 이미지가 없는 프로젝트 예시 -->
+
+<div class="project-item">
+	<div class="project-title" 
+	data-en="S- | Sacheon | Steel Drawer" 
+	data-ko="S사 | 사천 | 철재서랍">
+	</div>
 </div>
 <div class="project-item">
-  <div 
-    class="project-title"
-    data-ko="10월 | S사 사천/나주 프로젝트"
-    data-en="Oct. | S- Sacheon/Naju Project">
-  </div>
+	<div class="project-title" 
+	data-en="N- | Suwon | Height Adjustable Desk" 
+	data-ko="N사 | 수원 | 높이조절책상">
+	</div>
 </div>
-      <!-- 이미지가 없는 프로젝트 예시 -->
-<div class="project-item">
-  <div 
-    class="project-title"
-    data-ko="11월 | N사 경기본부 프로젝트"
-    data-en="Nov. | N- Gyeonggi Headquarters Project">
-  </div>
-</div>
+</div></div>
 
-
-
-
-</div>
 <div class="year-block">
-<div class="year-title">2024</div>
+<div class="year-title" onclick="toggleYear(this)"><span>2024 <span class="year-count">9</span></span></div><div class="year-projects">
 <div class="project-item">
-<div class="project-title" onclick="toggleProject(this)">2024 Workspace Project A</div>
-<div class="project-images">
-<div class="slider" data-slider="">
-<div class="slider-track">
-<div class="slide"><img alt="" src="images/project-2024-a-1.jpg"/></div>
-<div class="slide"><img alt="" src="images/project-2024-a-2.jpg"/></div>
-<div class="slide"><img alt="" src="images/project-2024-a-3.jpg"/></div>
-<div class="slide"><img alt="" src="images/project-2024-a-4.jpg"/></div>
-</div>
-<button class="slide-btn prev">‹</button>
-<button class="slide-btn next">›</button>
-<div class="dots"></div>
+<div class="project-title" 
+data-en="H- | Incheon | Height Adjustable Desk" 
+data-ko="H사 | 인천 | 높이조절책상">
 </div>
 </div>
+<div class="project-item">
+<div class="project-title" 
+data-en="H- | Hwasung | Loose Furniture" 
+data-ko="H사 | 화성 | 고급소파">
 </div>
 </div>
+<div class="project-item">
+<div class="project-title" 
+data-en="M- | Yongin | Rechargeable Clip Lamp" 
+data-ko="M사 | 용인 | 데스크 클립 램프">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="E- | Gangseo-Gu Seoul | Monitor Arms, CPU Holder" 
+data-ko="E사 | 서울 강서구 | 모니터암, CPU 홀더">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="I- | Jung-Gu Seoul | Monitor Arms" 
+data-ko="I사 | 서울 중구 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="U- | Tokyo Japan | Monitor Arms" 
+data-ko="U사 | 일본 도쿄 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="R- | Tokyo Japan | Monitor Arms" 
+data-ko="R사 | 일본 도쿄 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="N- Univ.| Malang Indonesia | Tablet Folding Chair" 
+data-ko="N대학 | 인도네시아 말랑 | 접이식 강의 의자">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="T- | Singapore | Height Adjustable Desk Benching Column" 
+data-ko="T사 | 싱가포르 | 벤치형 높이조절책상 컬럼">
+</div>
+</div>
+</div></div>
+
 <div class="year-block">
-<div class="year-title">2023</div>
+<div class="year-title" onclick="toggleYear(this)"><span>2023 <span class="year-count">8</span></span></div><div class="year-projects">
 <div class="project-item">
-<div class="project-title" onclick="toggleProject(this)">2023 Furniture Project A</div>
-<div class="project-images">
-<div class="slider" data-slider="">
-<div class="slider-track">
-<div class="slide"><img alt="" src="images/project-2023-a-1.jpg"/></div>
-<div class="slide"><img alt="" src="images/project-2023-a-2.jpg"/></div>
-<div class="slide"><img alt="" src="images/project-2023-a-3.jpg"/></div>
-<div class="slide"><img alt="" src="images/project-2023-a-4.jpg"/></div>
-</div>
-<button class="slide-btn prev">‹</button>
-<button class="slide-btn next">›</button>
-<div class="dots"></div>
+<div class="project-title" 
+data-en="S- | Hwaseong | Mobile Training Table" 
+data-ko="S사 | 화성 | 이동식 강의 테이블">
 </div>
 </div>
+<div class="project-item">
+<div class="project-title" 
+data-en="S- | Suwon | Monitor Arms" 
+data-ko="S사 | 수원 | 모니터암">
 </div>
 </div>
+<div class="project-item">
+<div class="project-title" 
+data-en="T- | Yeongdeungpo-Gu Seoul, Canada, U.S.A., Japan | Table Monitor Arms" 
+data-ko="T사 | 서울 영등포구, 캐나다, 미국, 일본 | 테이블 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="D- | Yongin | Monitor Arms" 
+data-ko="D사 | 용인 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="H- | Yongsan-Gu Seoul | Monitor Arms" 
+data-ko="H사 | 서울 용산구 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="F- | Songpa-Gu Seoul | Monitor Arms" 
+data-ko="F사 | 서울 송파구 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="D- | Songpa-Gu Seoul | Monitor Arms" 
+data-ko="D사 | 서울 송파구 | 모니터암">
+</div>
+</div>
+<div class="project-item">
+<div class="project-title" 
+data-en="H- | Gangnam-Gu Seoul | Monitor Arms" 
+data-ko="H사 | 서울 강남구 | 모니터암">
+</div>
+</div>
+</div></div>
+<div class="year-block">
+<div class="year-title" onclick="toggleYear(this)"><span>2022 <span class="year-count">1</span></span></div><div class="year-projects">
+<div class="project-item">
+<div class="project-title" 
+data-en="H- | Seongnam | Monitor Arms" 
+data-ko="H사 | 성남 | 모니터암">
+</div>
+</div>
+</div></div>
 </div>
 </section>
 <section id="contact">
@@ -763,7 +898,23 @@ document.querySelectorAll("[data-ko][data-en]").forEach(el => {
   });
   function toggleProject(titleEl) {
     const target = titleEl.nextElementSibling;
+    if (!target) return;
     target.classList.toggle("active");
+  }
+
+  function toggleYear(titleEl) {
+    const selectedYearBlock = titleEl.closest(".year-block");
+    if (!selectedYearBlock) return;
+
+    const isAlreadyOpen = selectedYearBlock.classList.contains("active");
+
+    document.querySelectorAll(".year-block").forEach(block => {
+      block.classList.remove("active");
+    });
+
+    if (!isAlreadyOpen) {
+      selectedYearBlock.classList.add("active");
+    }
   }
 
   function createToastBox() {
