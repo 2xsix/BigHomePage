@@ -864,118 +864,121 @@ data-ko="H사 | 성남 | 모니터암">
 <p data-en="© 2026 2XSix Inc. | B-618, 128 Beobwon-ro, Songpa-gu, Seoul, Korea | Showroom B-517" data-ko="© 2026 2XSix Inc. | 서울시 송파구 법원로 128 SK V1 B동 618호 | 쇼룸 517호"></p>
 </div>
 </footer>
+
+
+
 <script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEObwNd0g2ZZ0vWkNCdcjDOE8e1Mu8D-qh2s5LoSJpSaw2VBKHcB-m9tit5mYCbirsOg/exec";
 
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEObwNd0g2ZZ0vWkNCdcjDOE8e1Mu8D-qh2s5LoSJpSaw2VBKHcB-m9tit5mYCbirsOg/exec";
+let currentLang = "ko";
 
-  let currentLang = "ko";
+function setLanguage(lang) {
+  currentLang = lang;
 
-  function setLanguage(lang) {
-    currentLang = lang;
-
-document.querySelectorAll("[data-ko][data-en]").forEach(el => {
-  el.innerHTML = el.dataset[lang];
-});
-
-    document.querySelectorAll("[data-placeholder-ko][data-placeholder-en]").forEach(el => {
-      el.placeholder = lang === "ko"
-        ? el.dataset.placeholderKo
-        : el.dataset.placeholderEn;
-    });
-
-    document.querySelector(".lang-btn").textContent =
-      lang === "ko" ? "EN" : "한글";
-
-    document.documentElement.lang = lang;
-  }
-
-  function toggleLanguage() {
-    setLanguage(currentLang === "ko" ? "en" : "ko");
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    setLanguage("ko");
+  document.querySelectorAll("[data-ko][data-en]").forEach(el => {
+    el.innerHTML = el.dataset[lang];
   });
-  function toggleProject(titleEl) {
-    const target = titleEl.nextElementSibling;
-    if (!target) return;
-    target.classList.toggle("active");
-  }
 
-  function toggleYear(titleEl) {
-    const selectedYearBlock = titleEl.closest(".year-block");
-    if (!selectedYearBlock) return;
+  document.querySelectorAll("[data-placeholder-ko][data-placeholder-en]").forEach(el => {
+    el.placeholder = lang === "ko"
+      ? el.dataset.placeholderKo
+      : el.dataset.placeholderEn;
+  });
 
-    const isAlreadyOpen = selectedYearBlock.classList.contains("active");
+  document.querySelector(".lang-btn").textContent =
+    lang === "ko" ? "EN" : "한글";
 
-    document.querySelectorAll(".year-block").forEach(block => {
-      block.classList.remove("active");
-    });
+  document.documentElement.lang = lang;
+}
 
-    if (!isAlreadyOpen) {
-      selectedYearBlock.classList.add("active");
+function toggleLanguage() {
+  setLanguage(currentLang === "ko" ? "en" : "ko");
+}
+
+function toggleProject(titleEl) {
+  const target = titleEl.nextElementSibling;
+  if (!target) return;
+
+  const isOpening = !target.classList.contains("active");
+  target.classList.toggle("active");
+
+  if (isOpening) {
+    const slider = target.querySelector("[data-slider]");
+    if (slider && slider.resetSlider) {
+      slider.resetSlider();
     }
   }
+}
 
-  function createToastBox() {
-    if (document.getElementById("toastMessage")) return;
+function toggleYear(titleEl) {
+  const selectedYearBlock = titleEl.closest(".year-block");
+  if (!selectedYearBlock) return;
 
-    const toast = document.createElement("div");
-    toast.id = "toastMessage";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
+  const isAlreadyOpen = selectedYearBlock.classList.contains("active");
 
-    toast.style.position = "fixed";
-    toast.style.right = "24px";
-    toast.style.bottom = "24px";
-    toast.style.zIndex = "9999";
-    toast.style.maxWidth = "360px";
-    toast.style.padding = "16px 18px";
-    toast.style.borderRadius = "10px";
-    toast.style.background = "#626365";
-    toast.style.color = "#fff";
-    toast.style.fontSize = "15px";
-    toast.style.lineHeight = "1.5";
-    toast.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.18)";
+  document.querySelectorAll(".year-block").forEach(block => {
+    block.classList.remove("active");
+  });
+
+  if (!isAlreadyOpen) {
+    selectedYearBlock.classList.add("active");
+  }
+}
+
+function createToastBox() {
+  if (document.getElementById("toastMessage")) return;
+
+  const toast = document.createElement("div");
+  toast.id = "toastMessage";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+
+  toast.style.position = "fixed";
+  toast.style.right = "24px";
+  toast.style.bottom = "24px";
+  toast.style.zIndex = "9999";
+  toast.style.maxWidth = "360px";
+  toast.style.padding = "16px 18px";
+  toast.style.borderRadius = "10px";
+  toast.style.background = "#626365";
+  toast.style.color = "#fff";
+  toast.style.fontSize = "15px";
+  toast.style.lineHeight = "1.5";
+  toast.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.18)";
+  toast.style.opacity = "0";
+  toast.style.transform = "translateY(16px)";
+  toast.style.pointerEvents = "none";
+  toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+
+  document.body.appendChild(toast);
+}
+
+let toastTimer = null;
+
+function showToast(message, type = "success") {
+  createToastBox();
+
+  const toast = document.getElementById("toastMessage");
+  toast.textContent = message;
+  toast.style.background = type === "success" ? "#626365" : "#9b2c2c";
+  toast.style.opacity = "1";
+  toast.style.transform = "translateY(0)";
+
+  if (toastTimer) clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
     toast.style.opacity = "0";
     toast.style.transform = "translateY(16px)";
-    toast.style.pointerEvents = "none";
-    toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+  }, 4200);
+}
 
-    document.body.appendChild(toast);
-  }
-
-  let toastTimer = null;
-
-  function showToast(message, type = "success") {
-    createToastBox();
-
-    const toast = document.getElementById("toastMessage");
-
-    toast.textContent = message;
-
-    if (type === "success") {
-      toast.style.background = "#626365";
-    } else {
-      toast.style.background = "#9b2c2c";
-    }
-
-    toast.style.opacity = "1";
-    toast.style.transform = "translateY(0)";
-
-    if (toastTimer) clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-      toast.style.opacity = "0";
-      toast.style.transform = "translateY(16px)";
-    }, 4200);
-  }
-
-document.querySelectorAll("[data-slider]").forEach(slider => {
+function initSlider(slider) {
   const track = slider.querySelector(".slider-track");
   const prevBtn = slider.querySelector(".prev");
   const nextBtn = slider.querySelector(".next");
   const dotsBox = slider.querySelector(".dots");
+
+  if (!track || !prevBtn || !nextBtn || !dotsBox) return;
 
   let slides = slider.querySelectorAll(".slide");
   let current = 0;
@@ -1001,7 +1004,6 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
   track.insertBefore(lastClone, slides[0]);
 
   slides = slider.querySelectorAll(".slide");
-
   current = 1;
 
   for (let i = 1; i < slides.length - 1; i++) {
@@ -1009,8 +1011,10 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
     dot.className = "dot";
     dot.type = "button";
 
-    dot.addEventListener("click", () => {
+    dot.addEventListener("click", e => {
+      e.stopPropagation();
       if (isAnimating) return;
+
       current = i;
       updateSlider();
       restartAuto();
@@ -1048,6 +1052,10 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
 
     track.style.transform = `translateX(-${current * 100}%)`;
     updateDots();
+
+    setTimeout(() => {
+      isAnimating = false;
+    }, 700);
   }
 
   function nextSlide() {
@@ -1060,6 +1068,20 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
     if (isAnimating) return;
     current--;
     updateSlider();
+  }
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(nextSlide, 4000);
+  }
+
+  function stopAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+  }
+
+  function restartAuto() {
+    stopAuto();
+    startAuto();
   }
 
   track.addEventListener("transitionend", () => {
@@ -1076,26 +1098,14 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
     isAnimating = false;
   });
 
-  function startAuto() {
-    stopAuto();
-    autoTimer = setInterval(nextSlide, 4000);
-  }
-
-  function stopAuto() {
-    if (autoTimer) clearInterval(autoTimer);
-  }
-
-  function restartAuto() {
-    stopAuto();
-    startAuto();
-  }
-
-  prevBtn.addEventListener("click", () => {
+  prevBtn.addEventListener("click", e => {
+    e.stopPropagation();
     prevSlide();
     restartAuto();
   });
 
-  nextBtn.addEventListener("click", () => {
+  nextBtn.addEventListener("click", e => {
+    e.stopPropagation();
     nextSlide();
     restartAuto();
   });
@@ -1110,7 +1120,7 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
     stopAuto();
   });
 
-  window.addEventListener("mouseup", e => {
+  slider.addEventListener("mouseup", e => {
     if (!isDragging) return;
 
     const diff = e.clientX - startX;
@@ -1124,6 +1134,11 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
     isDragging = false;
     slider.classList.remove("dragging");
     startAuto();
+  });
+
+  slider.addEventListener("mouseleave", () => {
+    isDragging = false;
+    slider.classList.remove("dragging");
   });
 
   slider.addEventListener("touchstart", e => {
@@ -1148,12 +1163,31 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
     startAuto();
   });
 
+  slider.resetSlider = function () {
+    current = 1;
+    updateSlider(false);
+
+    requestAnimationFrame(() => {
+      track.style.transition = "transform 0.55s ease";
+      restartAuto();
+    });
+  };
+
   updateSlider(false);
   startAuto();
-});
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  setLanguage("ko");
+
+  document.querySelectorAll("[data-slider]").forEach(slider => {
+    initSlider(slider);
+  });
 
   const inquiryForm = document.getElementById("inquiryForm");
   const formStatus = document.getElementById("formStatus");
+
+  if (!inquiryForm) return;
 
   inquiryForm.addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -1205,9 +1239,10 @@ document.querySelectorAll("[data-slider]").forEach(slider => {
 
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = currentLang === "ko" ? "상담 신청하기" : "Submit Request";
+      submitBtn.textContent = currentLang === "ko" ? "상담신청" : "Send Inquiry";
     }
   });
+});
 </script>
 </body>
 </html>
